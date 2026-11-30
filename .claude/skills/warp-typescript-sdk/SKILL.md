@@ -73,5 +73,5 @@ try {
 
 ## Reference files
 
-- [README.md](../../../README.md) — full feature tour: client options, request options, retries and timeouts, webhooks, logging.
+- [README.md](../../../README.md) — full feature tour: client options, request options, retries and timeouts, webhooks, raw responses, undocumented requests, logging.
 - [api.md](../../../api.md) — complete catalogue of every operation with request and response types.

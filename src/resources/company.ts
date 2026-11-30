@@ -63,8 +63,14 @@ export interface PublicCompany {
    * The company’s business description.
    */
   description: string;
-  businessAddress: PublicCompanyAddress & unknown;
-  mailingAddress: PublicCompanyAddress & unknown;
+  /**
+   * The business address used for local, state, and federal payroll tax filings.
+   */
+  businessAddress: PublicCompanyAddress;
+  /**
+   * The company’s mailing address.
+   */
+  mailingAddress: PublicCompanyAddress;
   /**
    * The company’s US business type.
    */
