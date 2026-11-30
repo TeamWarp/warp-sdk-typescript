@@ -1,7 +1,7 @@
 {
   "name": "Warp",
   "slug": "warp",
-  "generatorVersion": "0.46.2",
+  "generatorVersion": "0.47.0",
   "servers": [
     "https://api.joinwarp.com"
   ],
@@ -1097,17 +1097,15 @@
             "publicName": "per",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "year"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_pay_rate_per"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_pay_rate_per"
             }
           },
           {
@@ -6782,16 +6780,8 @@
             "required": true,
             "deprecated": false,
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_company_address"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_company_address"
             }
           },
           {
@@ -6800,16 +6790,8 @@
             "required": true,
             "deprecated": false,
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_company_address"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_company_address"
             }
           },
           {
@@ -9261,16 +9243,8 @@
             "required": true,
             "deprecated": false,
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_pay_split_status"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_pay_split_status"
             }
           },
           {
@@ -9731,16 +9705,8 @@
             "required": true,
             "deprecated": false,
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_pay_split_status"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_pay_split_status"
             }
           },
           {
@@ -11185,17 +11151,15 @@
             "publicName": "type",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "us"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_type"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_type"
             }
           },
           {
@@ -11203,17 +11167,15 @@
             "publicName": "subtype",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "regular"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_subtype"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_subtype"
             }
           },
           {
@@ -11221,17 +11183,15 @@
             "publicName": "status",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "processing"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_status"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_status"
             }
           },
           {
@@ -11239,17 +11199,15 @@
             "publicName": "fundingCurrency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -11270,17 +11228,18 @@
             "publicName": "payPeriod",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "startDate": "2026-08-16",
+                "endDate": "2026-08-31"
+              }
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_pay_period"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_pay_period"
             }
           },
           {
@@ -11367,17 +11326,60 @@
             "publicName": "totals",
             "required": true,
             "deprecated": false,
-            "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_funding_payroll_totals"
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "grossPay": {
+                  "amount": 300000,
+                  "display": "$3,000.00"
                 },
-                {
-                  "kind": "unknown"
+                "netPay": {
+                  "amount": 230000,
+                  "display": "$2,300.00"
+                },
+                "reimbursements": {
+                  "amount": 15000,
+                  "display": "$150.00"
+                },
+                "workerTaxes": {
+                  "amount": 50000,
+                  "display": "$500.00"
+                },
+                "employerTaxes": {
+                  "amount": 25000,
+                  "display": "$250.00"
+                },
+                "preTaxDeductions": {
+                  "amount": 10000,
+                  "display": "$100.00"
+                },
+                "postTaxDeductions": {
+                  "amount": 5000,
+                  "display": "$50.00"
+                },
+                "workerBenefitContributions": {
+                  "amount": 20000,
+                  "display": "$200.00"
+                },
+                "employerBenefitContributions": {
+                  "amount": 15000,
+                  "display": "$150.00"
+                },
+                "transactionFees": {
+                  "amount": 500,
+                  "display": "$5.00"
+                },
+                "totalCost": {
+                  "amount": 355500,
+                  "display": "$3,555.00"
                 }
-              ]
+              }
+            },
+            "type": {
+              "kind": "ref",
+              "name": "public_funding_payroll_totals"
             }
           }
         ],
@@ -12113,17 +12115,15 @@
             "publicName": "type",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "us"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_type"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_type"
             }
           },
           {
@@ -12131,17 +12131,15 @@
             "publicName": "subtype",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "regular"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_subtype"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_subtype"
             }
           },
           {
@@ -12149,17 +12147,15 @@
             "publicName": "status",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "processing"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_status"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_status"
             }
           },
           {
@@ -12167,17 +12163,15 @@
             "publicName": "fundingCurrency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -12198,17 +12192,18 @@
             "publicName": "payPeriod",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "startDate": "2026-08-16",
+                "endDate": "2026-08-31"
+              }
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_pay_period"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_pay_period"
             }
           },
           {
@@ -12295,17 +12290,64 @@
             "publicName": "totals",
             "required": true,
             "deprecated": false,
-            "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_detail_totals"
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "cashRequirement": {
+                  "amount": 355500,
+                  "display": "$3,555.00"
                 },
-                {
-                  "kind": "unknown"
+                "grossPay": {
+                  "amount": 300000,
+                  "display": "$3,000.00"
+                },
+                "netPay": {
+                  "amount": 230000,
+                  "display": "$2,300.00"
+                },
+                "reimbursements": {
+                  "amount": 15000,
+                  "display": "$150.00"
+                },
+                "workerTaxes": {
+                  "amount": 50000,
+                  "display": "$500.00"
+                },
+                "employerTaxes": {
+                  "amount": 25000,
+                  "display": "$250.00"
+                },
+                "preTaxDeductions": {
+                  "amount": 10000,
+                  "display": "$100.00"
+                },
+                "postTaxDeductions": {
+                  "amount": 5000,
+                  "display": "$50.00"
+                },
+                "workerBenefitContributions": {
+                  "amount": 20000,
+                  "display": "$200.00"
+                },
+                "employerBenefitContributions": {
+                  "amount": 15000,
+                  "display": "$150.00"
+                },
+                "transactionFees": {
+                  "amount": 500,
+                  "display": "$5.00"
+                },
+                "totalCost": {
+                  "amount": 355500,
+                  "display": "$3,555.00"
                 }
-              ]
+              }
+            },
+            "type": {
+              "kind": "ref",
+              "name": "public_payroll_detail_totals"
             }
           },
           {
@@ -12313,17 +12355,15 @@
             "publicName": "fundingMethod",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "ach"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_funding_method"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_funding_method"
             }
           },
           {
@@ -12356,16 +12396,8 @@
             "required": true,
             "deprecated": false,
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_timeline"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_timeline"
             }
           }
         ],
@@ -12496,17 +12528,15 @@
             "publicName": "type",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "us"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_type"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_type"
             }
           },
           {
@@ -12514,17 +12544,15 @@
             "publicName": "subtype",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "regular"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_subtype"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_subtype"
             }
           },
           {
@@ -12532,17 +12560,15 @@
             "publicName": "status",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "processing"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_status"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_status"
             }
           },
           {
@@ -12550,17 +12576,15 @@
             "publicName": "fundingCurrency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -12568,17 +12592,18 @@
             "publicName": "payPeriod",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "startDate": "2026-08-16",
+                "endDate": "2026-08-31"
+              }
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_pay_period"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_pay_period"
             }
           },
           {
@@ -12785,17 +12810,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -12879,17 +12902,21 @@
             "publicName": "inFundingCurrency",
             "required": true,
             "deprecated": false,
-            "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_summary_currency_totals"
-                },
-                {
-                  "kind": "unknown"
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "currency": "USD",
+                "netPay": {
+                  "amount": 230000,
+                  "display": "$2,300.00"
                 }
-              ]
+              }
+            },
+            "type": {
+              "kind": "ref",
+              "name": "public_paycheck_summary_currency_totals"
             }
           }
         ],
@@ -12976,17 +13003,26 @@
             "publicName": "payroll",
             "required": true,
             "deprecated": false,
-            "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_payroll"
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "id": "pay_1234",
+                "type": "us",
+                "subtype": "regular",
+                "status": "processing",
+                "fundingCurrency": "USD",
+                "payPeriod": {
+                  "startDate": "2026-08-16",
+                  "endDate": "2026-08-31"
                 },
-                {
-                  "kind": "unknown"
-                }
-              ]
+                "payFrequency": "semimonthly"
+              }
+            },
+            "type": {
+              "kind": "ref",
+              "name": "public_paycheck_payroll"
             }
           },
           {
@@ -12994,17 +13030,21 @@
             "publicName": "worker",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "id": "wrk_1234",
+                "firstName": "John",
+                "lastName": "Galt",
+                "displayName": "Jack Galt",
+                "workerType": "us_w2"
+              }
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_worker"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_paycheck_worker"
             }
           },
           {
@@ -13012,17 +13052,15 @@
             "publicName": "status",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "processing"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_status"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_paycheck_status"
             }
           },
           {
@@ -13043,17 +13081,15 @@
             "publicName": "paymentMethod",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "direct_deposit"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_payment_method"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_paycheck_payment_method"
             }
           },
           {
@@ -13061,17 +13097,32 @@
             "publicName": "totals",
             "required": true,
             "deprecated": false,
-            "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_summary_totals"
-                },
-                {
-                  "kind": "unknown"
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "byCurrency": [
+                  {
+                    "currency": "USD",
+                    "netPay": {
+                      "amount": 230000,
+                      "display": "$2,300.00"
+                    }
+                  }
+                ],
+                "inFundingCurrency": {
+                  "currency": "USD",
+                  "netPay": {
+                    "amount": 230000,
+                    "display": "$2,300.00"
+                  }
                 }
-              ]
+              }
+            },
+            "type": {
+              "kind": "ref",
+              "name": "public_paycheck_summary_totals"
             }
           }
         ],
@@ -13643,17 +13694,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -13953,17 +14002,53 @@
             "publicName": "inFundingCurrency",
             "required": true,
             "deprecated": false,
-            "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_currency_totals"
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "currency": "USD",
+                "grossPay": {
+                  "amount": 300000,
+                  "display": "$3,000.00"
                 },
-                {
-                  "kind": "unknown"
+                "netPay": {
+                  "amount": 230000,
+                  "display": "$2,300.00"
+                },
+                "reimbursements": {
+                  "amount": 15000,
+                  "display": "$150.00"
+                },
+                "workerTaxes": {
+                  "amount": 50000,
+                  "display": "$500.00"
+                },
+                "employerTaxes": {
+                  "amount": 25000,
+                  "display": "$250.00"
+                },
+                "preTaxDeductions": {
+                  "amount": 10000,
+                  "display": "$100.00"
+                },
+                "postTaxDeductions": {
+                  "amount": 5000,
+                  "display": "$50.00"
+                },
+                "workerBenefitContributions": {
+                  "amount": 20000,
+                  "display": "$200.00"
+                },
+                "employerBenefitContributions": {
+                  "amount": 15000,
+                  "display": "$150.00"
                 }
-              ]
+              }
+            },
+            "type": {
+              "kind": "ref",
+              "name": "public_paycheck_currency_totals"
             }
           }
         ],
@@ -14007,17 +14092,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -14077,17 +14160,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -14147,17 +14228,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -14217,17 +14296,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -14287,17 +14364,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -14357,17 +14432,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -14833,17 +14906,15 @@
             "publicName": "fromCurrency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "EUR"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -14851,17 +14922,15 @@
             "publicName": "toCurrency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -14869,17 +14938,15 @@
             "publicName": "rate",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "1.083741"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_exchange_rate_value"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_exchange_rate_value"
             }
           }
         ],
@@ -14923,17 +14990,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -14998,17 +15063,15 @@
             "publicName": "amount",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "50.00"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_hourly_rate_amount"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_hourly_rate_amount"
             }
           },
           {
@@ -15016,17 +15079,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -15088,17 +15149,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -15147,17 +15206,19 @@
             "publicName": "amount",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "amount": 12000000,
+                "currency": "USD",
+                "display": "$120,000.00"
+              }
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_money_amount"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_money_amount"
             }
           },
           {
@@ -15470,17 +15531,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -15630,17 +15689,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -15690,17 +15747,15 @@
             "publicName": "taxTreatment",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "pre_tax"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_deduction_tax_treatment"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_paycheck_deduction_tax_treatment"
             }
           },
           {
@@ -15782,17 +15837,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -15852,17 +15905,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -16225,17 +16276,15 @@
             "publicName": "currency",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "USD"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_payroll_currency"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_payroll_currency"
             }
           },
           {
@@ -16285,17 +16334,15 @@
             "publicName": "payer",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "worker"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_tax_payer"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_tax_payer"
             }
           },
           {
@@ -16659,17 +16706,26 @@
             "publicName": "payroll",
             "required": true,
             "deprecated": false,
-            "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_payroll"
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "id": "pay_1234",
+                "type": "us",
+                "subtype": "regular",
+                "status": "processing",
+                "fundingCurrency": "USD",
+                "payPeriod": {
+                  "startDate": "2026-08-16",
+                  "endDate": "2026-08-31"
                 },
-                {
-                  "kind": "unknown"
-                }
-              ]
+                "payFrequency": "semimonthly"
+              }
+            },
+            "type": {
+              "kind": "ref",
+              "name": "public_paycheck_payroll"
             }
           },
           {
@@ -16677,17 +16733,21 @@
             "publicName": "worker",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "id": "wrk_1234",
+                "firstName": "John",
+                "lastName": "Galt",
+                "displayName": "Jack Galt",
+                "workerType": "us_w2"
+              }
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_worker"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_paycheck_worker"
             }
           },
           {
@@ -16695,17 +16755,15 @@
             "publicName": "status",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "processing"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_status"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_paycheck_status"
             }
           },
           {
@@ -16726,17 +16784,15 @@
             "publicName": "paymentMethod",
             "required": true,
             "deprecated": false,
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": "direct_deposit"
+            },
             "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_payment_method"
-                },
-                {
-                  "kind": "unknown"
-                }
-              ]
+              "kind": "ref",
+              "name": "public_paycheck_payment_method"
             }
           },
           {
@@ -16744,17 +16800,96 @@
             "publicName": "totals",
             "required": true,
             "deprecated": false,
-            "type": {
-              "kind": "intersection",
-              "parts": [
-                {
-                  "kind": "ref",
-                  "name": "public_paycheck_detail_totals"
-                },
-                {
-                  "kind": "unknown"
+            "extensions": {
+              "source": [
+                "examples"
+              ],
+              "examples": {
+                "byCurrency": [
+                  {
+                    "currency": "USD",
+                    "grossPay": {
+                      "amount": 300000,
+                      "display": "$3,000.00"
+                    },
+                    "netPay": {
+                      "amount": 230000,
+                      "display": "$2,300.00"
+                    },
+                    "reimbursements": {
+                      "amount": 15000,
+                      "display": "$150.00"
+                    },
+                    "workerTaxes": {
+                      "amount": 50000,
+                      "display": "$500.00"
+                    },
+                    "employerTaxes": {
+                      "amount": 25000,
+                      "display": "$250.00"
+                    },
+                    "preTaxDeductions": {
+                      "amount": 10000,
+                      "display": "$100.00"
+                    },
+                    "postTaxDeductions": {
+                      "amount": 5000,
+                      "display": "$50.00"
+                    },
+                    "workerBenefitContributions": {
+                      "amount": 20000,
+                      "display": "$200.00"
+                    },
+                    "employerBenefitContributions": {
+                      "amount": 15000,
+                      "display": "$150.00"
+                    }
+                  }
+                ],
+                "inFundingCurrency": {
+                  "currency": "USD",
+                  "grossPay": {
+                    "amount": 300000,
+                    "display": "$3,000.00"
+                  },
+                  "netPay": {
+                    "amount": 230000,
+                    "display": "$2,300.00"
+                  },
+                  "reimbursements": {
+                    "amount": 15000,
+                    "display": "$150.00"
+                  },
+                  "workerTaxes": {
+                    "amount": 50000,
+                    "display": "$500.00"
+                  },
+                  "employerTaxes": {
+                    "amount": 25000,
+                    "display": "$250.00"
+                  },
+                  "preTaxDeductions": {
+                    "amount": 10000,
+                    "display": "$100.00"
+                  },
+                  "postTaxDeductions": {
+                    "amount": 5000,
+                    "display": "$50.00"
+                  },
+                  "workerBenefitContributions": {
+                    "amount": 20000,
+                    "display": "$200.00"
+                  },
+                  "employerBenefitContributions": {
+                    "amount": 15000,
+                    "display": "$150.00"
+                  }
                 }
-              ]
+              }
+            },
+            "type": {
+              "kind": "ref",
+              "name": "public_paycheck_detail_totals"
             }
           },
           {

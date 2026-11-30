@@ -93,15 +93,30 @@ export interface PublicPayrollDetail {
    * @pattern ^pay_
    */
   id: string;
-  type: PublicPayrollType & unknown;
-  subtype: PublicPayrollSubtype & unknown;
-  status: PublicPayrollStatus & unknown;
-  fundingCurrency: PublicPayrollCurrency & unknown;
+  /**
+   * Whether this payroll is calculated through US or global payroll.
+   */
+  type: PublicPayrollType;
+  /**
+   * The business purpose of this payroll.
+   */
+  subtype: PublicPayrollSubtype;
+  /**
+   * The current processing status of this payroll.
+   */
+  status: PublicPayrollStatus;
+  /**
+   * The currency the employer uses to fund the payroll. Every amount in totals uses this currency.
+   */
+  fundingCurrency: PublicPayrollCurrency;
   /**
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
   payday: string;
-  payPeriod: PublicPayPeriod & unknown;
+  /**
+   * The inclusive work period covered by this payroll.
+   */
+  payPeriod: PublicPayPeriod;
   /**
    * The cadence at which workers are paid.
    */
@@ -112,10 +127,19 @@ export interface PublicPayrollDetail {
    * @minimum 0
    */
   paycheckCount: number;
-  totals: PublicPayrollDetailTotals & unknown;
-  fundingMethod: PublicPayrollFundingMethod & unknown;
+  /**
+   * Employer-facing payroll totals and the provider-reported cash requirement.
+   */
+  totals: PublicPayrollDetailTotals;
+  /**
+   * How the employer funds this payroll.
+   */
+  fundingMethod: PublicPayrollFundingMethod;
   reopenDeadline: string | null;
-  timeline: PublicPayrollTimeline & unknown;
+  /**
+   * Approval timing for this payroll.
+   */
+  timeline: PublicPayrollTimeline;
 }
 
 /**
@@ -136,15 +160,30 @@ export interface PublicPaycheckDetail {
    * @pattern ^pyc_
    */
   id: string;
-  payroll: PublicPaycheckPayroll & unknown;
-  worker: PublicPaycheckWorker & unknown;
-  status: PublicPaycheckStatus & unknown;
+  /**
+   * The payroll containing this paycheck.
+   */
+  payroll: PublicPaycheckPayroll;
+  /**
+   * The worker and classification associated with this paycheck.
+   */
+  worker: PublicPaycheckWorker;
+  /**
+   * The paycheck's current processing status.
+   */
+  status: PublicPaycheckStatus;
   /**
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
   payday: string;
-  paymentMethod: PublicPaycheckPaymentMethod & unknown;
-  totals: PublicPaycheckDetailTotals & unknown;
+  /**
+   * How this paycheck is intended to be delivered.
+   */
+  paymentMethod: PublicPaycheckPaymentMethod;
+  /**
+   * Category totals grouped by calculation currency and converted to payroll funding currency.
+   */
+  totals: PublicPaycheckDetailTotals;
   /**
    * Employee YTD amounts for the selected US W-2 paystub. Groups with a nonzero current or YTD amount are included, including historical-only groups with no amount on this paycheck.
    */
@@ -215,7 +254,10 @@ export namespace PublicPaycheckDetail {
          * @maximum 9007199254740991
          */
         amount: number;
-        currency: PublicPayrollCurrency & unknown;
+        /**
+         * The ISO 4217 currency of this amount.
+         */
+        currency: PublicPayrollCurrency;
         /**
          * The server-formatted display string for the amount in its currency.
          */
@@ -229,7 +271,10 @@ export namespace PublicPaycheckDetail {
          * @maximum 9007199254740991
          */
         amount: number;
-        currency: PublicPayrollCurrency & unknown;
+        /**
+         * The ISO 4217 currency of this amount.
+         */
+        currency: PublicPayrollCurrency;
         /**
          * The server-formatted display string for the amount in its currency.
          */
@@ -243,7 +288,10 @@ export namespace PublicPaycheckDetail {
          * @maximum 9007199254740991
          */
         amount: number;
-        currency: PublicPayrollCurrency & unknown;
+        /**
+         * The ISO 4217 currency of this amount.
+         */
+        currency: PublicPayrollCurrency;
         /**
          * The server-formatted display string for the amount in its currency.
          */
@@ -257,7 +305,10 @@ export namespace PublicPaycheckDetail {
          * @maximum 9007199254740991
          */
         amount: number;
-        currency: PublicPayrollCurrency & unknown;
+        /**
+         * The ISO 4217 currency of this amount.
+         */
+        currency: PublicPayrollCurrency;
         /**
          * The server-formatted display string for the amount in its currency.
          */
@@ -271,7 +322,10 @@ export namespace PublicPaycheckDetail {
          * @maximum 9007199254740991
          */
         amount: number;
-        currency: PublicPayrollCurrency & unknown;
+        /**
+         * The ISO 4217 currency of this amount.
+         */
+        currency: PublicPayrollCurrency;
         /**
          * The server-formatted display string for the amount in its currency.
          */
@@ -285,7 +339,10 @@ export namespace PublicPaycheckDetail {
          * @maximum 9007199254740991
          */
         amount: number;
-        currency: PublicPayrollCurrency & unknown;
+        /**
+         * The ISO 4217 currency of this amount.
+         */
+        currency: PublicPayrollCurrency;
         /**
          * The server-formatted display string for the amount in its currency.
          */
@@ -304,15 +361,30 @@ export interface PublicPayrollSummary {
    * @pattern ^pay_
    */
   id: string;
-  type: PublicPayrollType & unknown;
-  subtype: PublicPayrollSubtype & unknown;
-  status: PublicPayrollStatus & unknown;
-  fundingCurrency: PublicPayrollCurrency & unknown;
+  /**
+   * Whether this payroll is calculated through US or global payroll.
+   */
+  type: PublicPayrollType;
+  /**
+   * The business purpose of this payroll.
+   */
+  subtype: PublicPayrollSubtype;
+  /**
+   * The current processing status of this payroll.
+   */
+  status: PublicPayrollStatus;
+  /**
+   * The currency the employer uses to fund the payroll. Every amount in totals uses this currency.
+   */
+  fundingCurrency: PublicPayrollCurrency;
   /**
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
   payday: string;
-  payPeriod: PublicPayPeriod & unknown;
+  /**
+   * The inclusive work period covered by this payroll.
+   */
+  payPeriod: PublicPayPeriod;
   /**
    * The cadence at which workers are paid.
    */
@@ -323,7 +395,10 @@ export interface PublicPayrollSummary {
    * @minimum 0
    */
   paycheckCount: number;
-  totals: PublicFundingPayrollTotals & unknown;
+  /**
+   * Employer-facing payroll totals expressed in fundingCurrency.
+   */
+  totals: PublicFundingPayrollTotals;
 }
 
 /**
@@ -588,15 +663,30 @@ export interface PublicPaycheckSummary {
    * @pattern ^pyc_
    */
   id: string;
-  payroll: PublicPaycheckPayroll & unknown;
-  worker: PublicPaycheckWorker & unknown;
-  status: PublicPaycheckStatus & unknown;
+  /**
+   * The payroll containing this paycheck.
+   */
+  payroll: PublicPaycheckPayroll;
+  /**
+   * The worker and classification associated with this paycheck.
+   */
+  worker: PublicPaycheckWorker;
+  /**
+   * The paycheck's current processing status.
+   */
+  status: PublicPaycheckStatus;
   /**
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
   payday: string;
-  paymentMethod: PublicPaycheckPaymentMethod & unknown;
-  totals: PublicPaycheckSummaryTotals & unknown;
+  /**
+   * How this paycheck is intended to be delivered.
+   */
+  paymentMethod: PublicPaycheckPaymentMethod;
+  /**
+   * Net pay grouped by calculation currency and converted to payroll funding currency.
+   */
+  totals: PublicPaycheckSummaryTotals;
 }
 
 /**
@@ -608,11 +698,26 @@ export interface PublicPaycheckPayroll {
    * @pattern ^pay_
    */
   id: string;
-  type: PublicPayrollType & unknown;
-  subtype: PublicPayrollSubtype & unknown;
-  status: PublicPayrollStatus & unknown;
-  fundingCurrency: PublicPayrollCurrency & unknown;
-  payPeriod: PublicPayPeriod & unknown;
+  /**
+   * Whether this paycheck is calculated through US or global payroll.
+   */
+  type: PublicPayrollType;
+  /**
+   * The business purpose of the payroll containing this paycheck.
+   */
+  subtype: PublicPayrollSubtype;
+  /**
+   * The current status of the parent payroll.
+   */
+  status: PublicPayrollStatus;
+  /**
+   * The currency the employer uses to fund the parent payroll.
+   */
+  fundingCurrency: PublicPayrollCurrency;
+  /**
+   * The work period covered by the parent payroll.
+   */
+  payPeriod: PublicPayPeriod;
   /**
    * The cadence at which workers are paid.
    */
@@ -664,16 +769,29 @@ export type PublicPaycheckPaymentMethod = 'direct_deposit' | 'manual';
  */
 export interface PublicPaycheckDetailTotals {
   byCurrency: unknown;
-  inFundingCurrency: PublicPaycheckCurrencyTotals & unknown;
+  /**
+   * Authoritative category totals in the parent payroll funding currency. Each category is subtotaled by calculation currency, converted once, rounded to funding-currency minor units, and then summed.
+   */
+  inFundingCurrency: PublicPaycheckCurrencyTotals;
 }
 
 /**
  * A directed exchange rate where a fromCurrency major-unit amount multiplied by rate equals its toCurrency equivalent.
  */
 export interface PublicExchangeRate {
-  fromCurrency: PublicPayrollCurrency & unknown;
-  toCurrency: PublicPayrollCurrency & unknown;
-  rate: PublicExchangeRateValue & unknown;
+  /**
+   * The currency being converted.
+   */
+  fromCurrency: PublicPayrollCurrency;
+  /**
+   * The parent payroll's funding currency.
+   */
+  toCurrency: PublicPayrollCurrency;
+  /**
+   * The multiplier used to convert a major-unit amount from fromCurrency into its toCurrency equivalent.
+   * @pattern ^(?=.*[1-9])(?:0|[1-9]\d{0,17})(?:\.\d{1,18})?$
+   */
+  rate: PublicExchangeRateValue;
 }
 
 /**
@@ -729,7 +847,10 @@ export namespace PublicPaycheckEarning {
      * @maximum 9007199254740991
      */
     amount: number;
-    currency: PublicPayrollCurrency & unknown;
+    /**
+     * The ISO 4217 currency of this amount.
+     */
+    currency: PublicPayrollCurrency;
     /**
      * The server-formatted display string for the amount in its currency.
      */
@@ -737,7 +858,10 @@ export namespace PublicPaycheckEarning {
   }
 
   export interface SourceRate {
-    amount: PublicPayrollMoneyAmount & unknown;
+    /**
+     * The compensation rate amount before pay-period proration.
+     */
+    amount: PublicPayrollMoneyAmount;
     basis: 'yearly' | 'monthly' | 'weekly' | 'hourly';
   }
 }
@@ -757,7 +881,10 @@ export interface PublicPaycheckReimbursement {
  * One non-benefit deduction calculation line. Lines have no durable public identity.
  */
 export interface PublicPaycheckDeduction {
-  taxTreatment: PublicPaycheckDeductionTaxTreatment & unknown;
+  /**
+   * Whether this deduction is applied before or after taxes.
+   */
+  taxTreatment: PublicPaycheckDeductionTaxTreatment;
   /**
    * The amount deducted from the worker's pay on this line in the amount's currency.
    */
@@ -833,7 +960,10 @@ export interface PublicPaycheckBenefit {
  * One tax calculation line. Lines have no durable public identity.
  */
 export interface PublicPaycheckTax {
-  payer: PublicTaxPayer & unknown;
+  /**
+   * The party responsible for this tax amount.
+   */
+  payer: PublicTaxPayer;
   /**
    * The tax amount attributed to the party identified by payer, expressed in the amount's currency. A negative amount is a tax refund on a correction.
    */
@@ -849,7 +979,10 @@ export namespace PublicPaycheckTax {
      * @maximum 9007199254740991
      */
     amount: number;
-    currency: PublicPayrollCurrency & unknown;
+    /**
+     * The ISO 4217 currency of this amount.
+     */
+    currency: PublicPayrollCurrency;
     /**
      * The server-formatted display string for the amount in its currency.
      */
@@ -1158,14 +1291,20 @@ export interface PublicCurrencyMoneyAmount10 {
  */
 export interface PublicPaycheckSummaryTotals {
   byCurrency: unknown;
-  inFundingCurrency: PublicPaycheckSummaryCurrencyTotals & unknown;
+  /**
+   * Authoritative totals converted to the parent payroll funding currency after per-currency subtotaling and rounding.
+   */
+  inFundingCurrency: PublicPaycheckSummaryCurrencyTotals;
 }
 
 /**
  * Paycheck category totals in one currency. Every category is present, including zero-valued categories; netPay is null until known.
  */
 export interface PublicPaycheckCurrencyTotals {
-  currency: PublicPayrollCurrency & unknown;
+  /**
+   * The currency shared by every amount in this totals object.
+   */
+  currency: PublicPayrollCurrency;
   /**
    * Gross earnings before worker taxes, deductions, and benefit contributions. Reimbursements are reported separately.
    */
@@ -1260,7 +1399,10 @@ export interface PublicPayrollMoneyAmount {
    * @maximum 9007199254740991
    */
   amount: number;
-  currency: PublicPayrollCurrency & unknown;
+  /**
+   * The ISO 4217 currency of this amount.
+   */
+  currency: PublicPayrollCurrency;
   /**
    * The server-formatted display string for the amount in its currency.
    */
@@ -1271,8 +1413,15 @@ export interface PublicPayrollMoneyAmount {
  * A non-negative major-unit hourly rate. The earning amount remains authoritative.
  */
 export interface PublicHourlyRate {
-  amount: PublicHourlyRateAmount & unknown;
-  currency: PublicPayrollCurrency & unknown;
+  /**
+   * The exact hourly rate in major currency units. This is a decimal string because rates may carry sub-minor-unit precision.
+   * @pattern ^(?:0|[1-9]\d{0,17})(?:\.\d{1,18})?$
+   */
+  amount: PublicHourlyRateAmount;
+  /**
+   * The currency of the hourly rate.
+   */
+  currency: PublicPayrollCurrency;
   per: 'hour';
 }
 
@@ -1286,7 +1435,10 @@ export interface PublicPayrollMoneyAmount1 {
    * @maximum 9007199254740991
    */
   amount: number;
-  currency: PublicPayrollCurrency & unknown;
+  /**
+   * The ISO 4217 currency of this amount.
+   */
+  currency: PublicPayrollCurrency;
   /**
    * The server-formatted display string for the amount in its currency.
    */
@@ -1308,7 +1460,10 @@ export interface PublicPayrollMoneyAmount2 {
    * @maximum 9007199254740991
    */
   amount: number;
-  currency: PublicPayrollCurrency & unknown;
+  /**
+   * The ISO 4217 currency of this amount.
+   */
+  currency: PublicPayrollCurrency;
   /**
    * The server-formatted display string for the amount in its currency.
    */
@@ -1325,7 +1480,10 @@ export interface PublicPayrollMoneyAmount3 {
    * @maximum 9007199254740991
    */
   amount: number;
-  currency: PublicPayrollCurrency & unknown;
+  /**
+   * The ISO 4217 currency of this amount.
+   */
+  currency: PublicPayrollCurrency;
   /**
    * The server-formatted display string for the amount in its currency.
    */
@@ -1342,7 +1500,10 @@ export interface PublicPayrollMoneyAmount4 {
    * @maximum 9007199254740991
    */
   amount: number;
-  currency: PublicPayrollCurrency & unknown;
+  /**
+   * The ISO 4217 currency of this amount.
+   */
+  currency: PublicPayrollCurrency;
   /**
    * The server-formatted display string for the amount in its currency.
    */
@@ -1358,7 +1519,10 @@ export type PublicTaxPayer = 'worker' | 'employer';
  * Compact paycheck totals in one calculation currency.
  */
 export interface PublicPaycheckSummaryCurrencyTotals {
-  currency: PublicPayrollCurrency & unknown;
+  /**
+   * The currency shared by every amount in this totals object.
+   */
+  currency: PublicPayrollCurrency;
   /**
    * Calculated net pay after reimbursements, worker taxes, deductions, and benefit contributions. It excludes payment execution fees and may differ from the amount the worker ultimately receives. Null in both calculation and funding currencies until net pay is known in both.
    */

@@ -59,7 +59,10 @@ export namespace PublicPaySplit {
      * Basic identifying information for a worker associated with another resource.
      */
     worker: DeductionsAPI.PublicWorkerReference;
-    status: PublicPaySplitStatus & unknown;
+    /**
+     * Whether this is the worker’s currently active stored configuration, not a provider execution status.
+     */
+    status: PublicPaySplitStatus;
     /**
      * @format date-time
      */
@@ -85,7 +88,10 @@ export namespace PublicPaySplit {
      * Basic identifying information for a worker associated with another resource.
      */
     worker: DeductionsAPI.PublicWorkerReference;
-    status: PublicPaySplitStatus & unknown;
+    /**
+     * Whether this is the worker’s currently active stored configuration, not a provider execution status.
+     */
+    status: PublicPaySplitStatus;
     /**
      * @format date-time
      */
@@ -112,7 +118,10 @@ export interface PublicPercentagePaySplit {
    * Basic identifying information for a worker associated with another resource.
    */
   worker: DeductionsAPI.PublicWorkerReference;
-  status: PublicPaySplitStatus & unknown;
+  /**
+   * Whether this is the worker’s currently active stored configuration, not a provider execution status.
+   */
+  status: PublicPaySplitStatus;
   /**
    * @format date-time
    */
@@ -138,7 +147,10 @@ export interface PublicAmountPaySplit {
    * Basic identifying information for a worker associated with another resource.
    */
   worker: DeductionsAPI.PublicWorkerReference;
-  status: PublicPaySplitStatus & unknown;
+  /**
+   * Whether this is the worker’s currently active stored configuration, not a provider execution status.
+   */
+  status: PublicPaySplitStatus;
   /**
    * @format date-time
    */
