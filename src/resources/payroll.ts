@@ -837,6 +837,10 @@ export interface PublicPaycheckEarning {
    */
   sourceRate: PublicPaycheckEarning.SourceRate | null;
   description: string | null;
+  /**
+   * A reference to a custom earning code.
+   */
+  earningCode: PublicPaycheckEarning.EarningCode | null;
 }
 
 export namespace PublicPaycheckEarning {
@@ -863,6 +867,38 @@ export namespace PublicPaycheckEarning {
      */
     amount: PublicPayrollMoneyAmount;
     basis: 'yearly' | 'monthly' | 'weekly' | 'hourly';
+  }
+
+  export interface EarningCode {
+    /**
+     * The custom earning code id.
+     * @pattern ^erc_
+     */
+    id: string;
+    /**
+     * The display name of the custom earning code.
+     */
+    name: string;
+    /**
+     * The underlying earning type that determines payroll and tax treatment.
+     */
+    type:
+      | 'hourly'
+      | 'salaried'
+      | 'overtime'
+      | 'double_overtime'
+      | 'paid_holiday'
+      | 'pto'
+      | 'sick'
+      | 'commission'
+      | 'bonus'
+      | 'severance'
+      | 'non_hourly_regular'
+      | 'fixed'
+      | 'group_term_life'
+      | 'other_imputed'
+      | '2_percent_shareholder_benefits'
+      | 'paycheck_tips';
   }
 }
 
