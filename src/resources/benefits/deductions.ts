@@ -562,7 +562,7 @@ export interface DeductionCreateParams {
   /**
    * A matching company plan, or null for a planless deduction.
    */
-  plan?: DeductionCreateParams.Plan | DeductionCreateParams.Plan2 | null;
+  plan?: DeductionCreateParams.UnionMember0 | DeductionCreateParams.UnionMember1 | null;
   /**
    * @minLength 1
    * @pattern ^\S[\s\S]*\S$|^\S$|^$
@@ -747,7 +747,7 @@ export namespace DeductionCreateParams {
     }
   }
 
-  export interface Plan {
+  export interface UnionMember0 {
     type: 'health_plan';
     /**
      * The tag of a company health plan.
@@ -756,7 +756,7 @@ export namespace DeductionCreateParams {
     id: string;
   }
 
-  export interface Plan2 {
+  export interface UnionMember1 {
     type: 'retirement_plan';
     /**
      * The tag of a company retirement plan.
