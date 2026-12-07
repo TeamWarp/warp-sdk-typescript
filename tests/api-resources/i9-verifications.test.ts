@@ -11,9 +11,7 @@ describe.concurrent('resource i9Verifications', () => {
     { operation: 'list', path: '/v1/i9_verifications' },
     'list: only required params',
     async () => {
-      const i9Verification = await client.i9Verifications.list({
-        limit: 'limit',
-      });
+      const i9Verification = await client.i9Verifications.list();
     },
   );
   smokeCase(

@@ -11,9 +11,7 @@ describe.concurrent('resource departments', () => {
     { operation: 'list', path: '/v1/departments' },
     'list: only required params',
     async () => {
-      const department = await client.departments.list({
-        limit: 'limit',
-      });
+      const department = await client.departments.list();
     },
   );
   smokeCase(

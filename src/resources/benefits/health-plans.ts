@@ -9,19 +9,19 @@ export class HealthPlans extends APIResource {
   /**
    * List company health plans. Defaults to active plans. A plan whose effectiveEndDate has elapsed is reported and filtered as terminated.
    *
-   * @param {HealthPlanListParams} query - The parameters to send with the request.
+   * @param {HealthPlanListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<HealthPlanListResponse>} Success
    *
    * @example
    * ```ts
-   * const healthPlan = await client.benefits.healthPlans.list({
-   *   limit: 'limit',
-   *   statuses: ['active'],
-   * });
+   * const healthPlan = await client.benefits.healthPlans.list();
    * ```
    */
-  list(query: HealthPlanListParams, options?: RequestOptions): APIPromise<HealthPlanListResponse> {
+  list(
+    query: HealthPlanListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<HealthPlanListResponse> {
     return this._client.get('/v1/benefits/health_plans', { query, ...options });
   }
 
@@ -119,17 +119,17 @@ export interface PublicHealthPlanCarrier {
 export type PublicHealthPlanStatus = 'active' | 'terminated';
 
 export interface HealthPlanListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The tag of a company health plan.
    * @pattern ^chpl_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The tag of a company health plan.
    * @pattern ^chpl_
    */
-  beforeId?: string | null;
+  beforeId?: string;
   types?: Array<
     | 'medical'
     | 'dental'
@@ -142,13 +142,17 @@ export interface HealthPlanListParams {
     | 'hospital'
     | 'voluntary_life'
     | 'miscellaneous'
-  > | null;
-  statuses: Array<PublicHealthPlanStatus> | null;
-  carrierIds?: Array<string> | null;
+  >;
+  statuses?: Array<PublicHealthPlanStatus>;
+  carrierIds?: Array<string>;
 }
 
 export interface HealthPlanListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<PublicHealthPlan>;
 }

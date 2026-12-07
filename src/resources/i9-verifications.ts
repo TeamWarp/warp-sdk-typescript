@@ -10,18 +10,19 @@ export class I9Verifications extends APIResource {
   /**
    * List current and retained company I-9 verifications in all workflow states, newest first. The API key must have workers profile and compliance read scope.
    *
-   * @param {I9VerificationListParams} query - The parameters to send with the request.
+   * @param {I9VerificationListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<I9VerificationListResponse>} Success
    *
    * @example
    * ```ts
-   * const i9Verification = await client.i9Verifications.list({
-   *   limit: 'limit',
-   * });
+   * const i9Verification = await client.i9Verifications.list();
    * ```
    */
-  list(query: I9VerificationListParams, options?: RequestOptions): APIPromise<I9VerificationListResponse> {
+  list(
+    query: I9VerificationListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<I9VerificationListResponse> {
     return this._client.get('/v1/i9_verifications', { query, ...options });
   }
 
@@ -75,31 +76,35 @@ export interface PublicI9Verification {
 }
 
 export interface I9VerificationListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The tag of the i9 verification.
    * @pattern ^i9v_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The tag of the i9 verification.
    * @pattern ^i9v_
    */
-  beforeId?: string | null;
+  beforeId?: string;
   /**
    * Worker IDs to include, supplied as repeated parameters. Omit for all workers. Unknown or foreign IDs contribute no matches.
    * @minItems 1
    */
-  workerIds?: Array<string> | null;
+  workerIds?: Array<string>;
   /**
    * Statuses to include, supplied as repeated parameters. Omit for all workflow states.
    * @minItems 1
    */
-  statuses?: Array<'not_started' | 'awaiting_worker' | 'awaiting_admin' | 'verified'> | null;
+  statuses?: Array<'not_started' | 'awaiting_worker' | 'awaiting_admin' | 'verified'>;
 }
 
 export interface I9VerificationListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<PublicI9Verification>;
 }

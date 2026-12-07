@@ -10,18 +10,19 @@ export class BankAccounts extends APIResource {
   /**
    * List stored worker bank accounts, newest first. Requires workers banking and profile read scopes.
    *
-   * @param {BankAccountListParams} query - The parameters to send with the request.
+   * @param {BankAccountListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<BankAccountListResponse>} Success
    *
    * @example
    * ```ts
-   * const bankAccount = await client.bankAccounts.list({
-   *   limit: 'limit',
-   * });
+   * const bankAccount = await client.bankAccounts.list();
    * ```
    */
-  list(query: BankAccountListParams, options?: RequestOptions): APIPromise<BankAccountListResponse> {
+  list(
+    query: BankAccountListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<BankAccountListResponse> {
     return this._client.get('/v1/bank_accounts', { query, ...options });
   }
 
@@ -70,31 +71,35 @@ export interface PublicBankAccount {
 }
 
 export interface BankAccountListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The tag of the bank account.
    * @pattern ^bank_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The tag of the bank account.
    * @pattern ^bank_
    */
-  beforeId?: string | null;
+  beforeId?: string;
   /**
    * Worker IDs to include as repeated parameters. Omit for all workers. Unknown or foreign IDs contribute no matches.
    * @minItems 1
    */
-  workerIds?: Array<string> | null;
+  workerIds?: Array<string>;
   /**
    * Verification states to include as repeated parameters. Omit for all states.
    * @minItems 1
    */
-  statuses?: Array<'verified' | 'pending_verification' | 'needs_address' | 'unverified' | 'blocked'> | null;
+  statuses?: Array<'verified' | 'pending_verification' | 'needs_address' | 'unverified' | 'blocked'>;
 }
 
 export interface BankAccountListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<PublicBankAccount>;
 }

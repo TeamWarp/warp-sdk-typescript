@@ -67,9 +67,7 @@ describe.concurrent('resource workers', () => {
     { operation: 'list', path: '/v1/workers' },
     'list: only required params',
     async () => {
-      const worker = await client.workers.list({
-        limit: 'limit',
-      });
+      const worker = await client.workers.list();
     },
   );
   smokeCase(

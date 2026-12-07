@@ -9,18 +9,19 @@ export class Departments extends APIResource {
   /**
    * List all departments for your company.
    *
-   * @param {DepartmentListParams} query - The parameters to send with the request.
+   * @param {DepartmentListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<DepartmentListResponse>} Success
    *
    * @example
    * ```ts
-   * const department = await client.departments.list({
-   *   limit: 'limit',
-   * });
+   * const department = await client.departments.list();
    * ```
    */
-  list(query: DepartmentListParams, options?: RequestOptions): APIPromise<DepartmentListResponse> {
+  list(
+    query: DepartmentListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<DepartmentListResponse> {
     return this._client.get('/v1/departments', { query, ...options });
   }
 
@@ -65,21 +66,25 @@ export class Departments extends APIResource {
 }
 
 export interface DepartmentListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The unique public id of the department
    * @pattern ^dpt_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The unique public id of the department
    * @pattern ^dpt_
    */
-  beforeId?: string | null;
+  beforeId?: string;
 }
 
 export interface DepartmentListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<DepartmentListResponse.Data>;
 }

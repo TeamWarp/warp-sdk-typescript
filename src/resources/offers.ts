@@ -9,18 +9,19 @@ export class Offers extends APIResource {
   /**
    * List the candidate offers for your company.
    *
-   * @param {OfferListParams} query - The parameters to send with the request.
+   * @param {OfferListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<OfferListResponse>} Success
    *
    * @example
    * ```ts
-   * const offer = await client.offers.list({
-   *   limit: 'limit',
-   * });
+   * const offer = await client.offers.list();
    * ```
    */
-  list(query: OfferListParams, options?: RequestOptions): APIPromise<OfferListResponse> {
+  list(
+    query: OfferListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<OfferListResponse> {
     return this._client.get('/v1/offers', { query, ...options });
   }
 
@@ -122,6 +123,7 @@ export interface PublicMoneyAmount {
   /**
    * minor units — cents, e.g. 2345 for $23.45
    * @minimum 0
+   * @maximum 9007199254740991
    */
   amount: number;
   currency:
@@ -193,28 +195,32 @@ export interface PublicMoneyAmount {
 }
 
 export interface OfferListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The tag of the offer.
    * @pattern ^offr_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The tag of the offer.
    * @pattern ^offr_
    */
-  beforeId?: string | null;
-  statuses?: Array<'draft' | 'sent' | 'accepted' | 'void' | 'expired'> | null;
-  workerTypes?: Array<'employee' | 'us_contractor' | 'global_contractor' | 'eor_employee'> | null;
+  beforeId?: string;
+  statuses?: Array<'draft' | 'sent' | 'accepted' | 'void' | 'expired'>;
+  workerTypes?: Array<'employee' | 'us_contractor' | 'global_contractor' | 'eor_employee'>;
   /**
    * An email with a reasonably valid regex (based on RFC 5321 atext characters)
    * @format email
    */
-  candidateEmail?: string | null;
+  candidateEmail?: string;
 }
 
 export interface OfferListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<OfferListResponse.Data>;
 }
@@ -585,6 +591,7 @@ export namespace OfferListResponse {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -760,6 +767,7 @@ export namespace OfferListResponse {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -936,6 +944,7 @@ export namespace OfferListResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -1111,6 +1120,7 @@ export namespace OfferListResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -1285,14 +1295,17 @@ export namespace OfferListResponse {
       export interface Stock {
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         options: number;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         vestingScheduleMonths: number | null;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         cliffMonths: number | null;
       }
@@ -1722,14 +1735,17 @@ export namespace OfferCreateParams {
     relocationBonus?: number | null;
     /**
      * @minimum 0
+     * @maximum 9007199254740991
      */
     stockOptions?: number | null;
     /**
      * @minimum 0
+     * @maximum 9007199254740991
      */
     vestingScheduleMonths?: number | null;
     /**
      * @minimum 0
+     * @maximum 9007199254740991
      */
     cliffMonths?: number | null;
   }
@@ -2106,6 +2122,7 @@ export namespace OfferCreateResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -2281,6 +2298,7 @@ export namespace OfferCreateResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -2457,6 +2475,7 @@ export namespace OfferCreateResponse {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -2632,6 +2651,7 @@ export namespace OfferCreateResponse {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -2806,14 +2826,17 @@ export namespace OfferCreateResponse {
     export interface Stock {
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       options: number;
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       vestingScheduleMonths: number | null;
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       cliffMonths: number | null;
     }
@@ -3201,6 +3224,7 @@ export namespace OfferVoidResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -3376,6 +3400,7 @@ export namespace OfferVoidResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -3552,6 +3577,7 @@ export namespace OfferVoidResponse {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -3727,6 +3753,7 @@ export namespace OfferVoidResponse {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -3901,14 +3928,17 @@ export namespace OfferVoidResponse {
     export interface Stock {
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       options: number;
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       vestingScheduleMonths: number | null;
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       cliffMonths: number | null;
     }
@@ -4295,6 +4325,7 @@ export namespace OfferExtendDeadlineResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -4470,6 +4501,7 @@ export namespace OfferExtendDeadlineResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -4646,6 +4678,7 @@ export namespace OfferExtendDeadlineResponse {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -4821,6 +4854,7 @@ export namespace OfferExtendDeadlineResponse {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -4995,14 +5029,17 @@ export namespace OfferExtendDeadlineResponse {
     export interface Stock {
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       options: number;
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       vestingScheduleMonths: number | null;
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       cliffMonths: number | null;
     }
@@ -5385,6 +5422,7 @@ export namespace OfferResendResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -5560,6 +5598,7 @@ export namespace OfferResendResponse {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -5736,6 +5775,7 @@ export namespace OfferResendResponse {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -5911,6 +5951,7 @@ export namespace OfferResendResponse {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -6085,14 +6126,17 @@ export namespace OfferResendResponse {
     export interface Stock {
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       options: number;
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       vestingScheduleMonths: number | null;
       /**
        * @minimum 0
+       * @maximum 9007199254740991
        */
       cliffMonths: number | null;
     }

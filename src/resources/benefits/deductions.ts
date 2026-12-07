@@ -10,19 +10,19 @@ export class Deductions extends APIResource {
   /**
    * List current payroll benefit deductions. Defaults to active deductions. A deduction whose effectiveEndDate has elapsed is reported and filtered as terminated.
    *
-   * @param {DeductionListParams} query - The parameters to send with the request.
+   * @param {DeductionListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<DeductionListResponse>} Success
    *
    * @example
    * ```ts
-   * const deduction = await client.benefits.deductions.list({
-   *   limit: 'limit',
-   *   statuses: ['active'],
-   * });
+   * const deduction = await client.benefits.deductions.list();
    * ```
    */
-  list(query: DeductionListParams, options?: RequestOptions): APIPromise<DeductionListResponse> {
+  list(
+    query: DeductionListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<DeductionListResponse> {
     return this._client.get('/v1/benefits/deductions', { query, ...options });
   }
 
@@ -31,11 +31,11 @@ export class Deductions extends APIResource {
    *
    * @param {DeductionCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<PublicBenefitDeduction1>}
+   * @returns {APIPromise<PublicBenefitDeduction>}
    *
    * @example
    * ```ts
-   * const publicBenefitDeduction1 = await client.benefits.deductions.create({
+   * const publicBenefitDeduction = await client.benefits.deductions.create({
    *   workerId: 'wrk_1234',
    *   type: 'medical',
    *   calculation: {
@@ -54,7 +54,7 @@ export class Deductions extends APIResource {
    * });
    * ```
    */
-  create(body: DeductionCreateParams, options?: RequestOptions): APIPromise<PublicBenefitDeduction1> {
+  create(body: DeductionCreateParams, options?: RequestOptions): APIPromise<PublicBenefitDeduction> {
     return this._client.post('/v1/benefits/deductions', { body, ...options });
   }
 
@@ -100,92 +100,6 @@ export class Deductions extends APIResource {
  * The current version of a stable payroll benefit deduction.
  */
 export interface PublicBenefitDeduction {
-  /**
-   * Stable identifier shared by every internal version of this deduction.
-   * @pattern ^pbdg_
-   */
-  id: string;
-  /**
-   * Basic identifying information for a worker associated with another resource.
-   */
-  worker: PublicWorkerReference;
-  /**
-   * The deduction name shown in payroll and benefits surfaces.
-   */
-  name: string;
-  /**
-   * The broad reporting category. The type field identifies the specific payroll deduction.
-   */
-  category: PublicBenefitDeductionCategory;
-  /**
-   * The specific payroll deduction type within the broader category.
-   */
-  type:
-    | 'medical'
-    | 'dental'
-    | 'vision'
-    | 'life'
-    | 'short_term_disability'
-    | 'long_term_disability'
-    | '401k'
-    | 'roth_401k'
-    | '403b'
-    | 'roth_403b'
-    | '457'
-    | 'roth_457'
-    | 'hsa'
-    | 'fsa_medical'
-    | 'fsa_dependent_care'
-    | 'transit'
-    | 'parking'
-    | 'accident'
-    | 'cancer'
-    | 'critical_illness'
-    | 'hospital'
-    | 'medical_other'
-    | 'simple_ira'
-    | 'roth_simple_ira'
-    | 'nqdc'
-    | 'nontaxable_fringe'
-    | 'pucc'
-    | 'voluntary'
-    | 'post_tax'
-    | 'other'
-    | 'voluntary_life'
-    | 'miscellaneous'
-    | 'retirement_loan_repayment';
-  /**
-   * Whether the deduction recurs or applies once.
-   */
-  recurrence: 'recurring' | 'one_time';
-  /**
-   * The associated benefit plan, or null for a planless payroll deduction.
-   */
-  plan: PublicBenefitDeductionPlan | null;
-  /**
-   * How the employee and employer contributions are calculated.
-   */
-  calculation: PublicBenefitDeductionCalculation;
-  /**
-   * @pattern ^\d{4}-\d{2}-\d{2}$
-   */
-  effectiveStartDate: string;
-  /**
-   * @pattern ^\d{4}-\d{2}-\d{2}$
-   */
-  effectiveEndDate: string | null;
-  /**
-   * The public lifecycle status of the current deduction version.
-   */
-  status: PublicBenefitDeductionStatus;
-  createdAt: string;
-  updatedAt: string;
-}
-
-/**
- * The current version of a stable payroll benefit deduction.
- */
-export interface PublicBenefitDeduction1 {
   /**
    * Stable identifier shared by every internal version of this deduction.
    * @pattern ^pbdg_
@@ -455,19 +369,19 @@ export interface PercentageContribution {
 }
 
 export interface DeductionListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The version-group tag of a payroll benefit deduction. Stable across edits.
    * @pattern ^pbdg_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The version-group tag of a payroll benefit deduction. Stable across edits.
    * @pattern ^pbdg_
    */
-  beforeId?: string | null;
-  workerIds?: Array<string> | null;
-  categories?: Array<PublicBenefitDeductionCategory> | null;
+  beforeId?: string;
+  workerIds?: Array<string>;
+  categories?: Array<PublicBenefitDeductionCategory>;
   types?: Array<
     | 'medical'
     | 'dental'
@@ -502,14 +416,18 @@ export interface DeductionListParams {
     | 'voluntary_life'
     | 'miscellaneous'
     | 'retirement_loan_repayment'
-  > | null;
-  statuses: Array<PublicBenefitDeductionStatus> | null;
-  healthPlanIds?: Array<string> | null;
-  retirementPlanIds?: Array<string> | null;
+  >;
+  statuses?: Array<PublicBenefitDeductionStatus>;
+  healthPlanIds?: Array<string>;
+  retirementPlanIds?: Array<string>;
 }
 
 export interface DeductionListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<PublicBenefitDeduction>;
 }
@@ -594,6 +512,7 @@ export namespace DeductionCreateParams {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -664,6 +583,7 @@ export namespace DeductionCreateParams {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -806,6 +726,7 @@ export namespace DeductionUpdateParams {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -876,6 +797,7 @@ export namespace DeductionUpdateParams {
       /**
        * minor units — cents, e.g. 2345 for $23.45
        * @minimum 0
+       * @maximum 9007199254740991
        */
       amount: number;
       currency:
@@ -962,7 +884,6 @@ export namespace DeductionUpdateParams {
 export declare namespace Deductions {
   export {
     type PublicBenefitDeduction as PublicBenefitDeduction,
-    type PublicBenefitDeduction1 as PublicBenefitDeduction1,
     type PublicWorkerReference as PublicWorkerReference,
     type PublicBenefitDeductionCategory as PublicBenefitDeductionCategory,
     type PublicBenefitDeductionPlan as PublicBenefitDeductionPlan,

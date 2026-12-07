@@ -11,9 +11,7 @@ describe.concurrent('resource policies', () => {
     { operation: 'list', path: '/v1/time_off/policies' },
     'list: only required params',
     async () => {
-      const policy = await client.timeOff.policies.list({
-        limit: 'limit',
-      });
+      const policy = await client.timeOff.policies.list();
     },
   );
   smokeCase(

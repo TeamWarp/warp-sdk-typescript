@@ -137,6 +137,7 @@ export interface RegularCreateParams {
   /**
    * minor units — cents, e.g. 2345 for $23.45
    * @minimum 0
+   * @maximum 9007199254740991
    */
   amount?: number | null;
   /**

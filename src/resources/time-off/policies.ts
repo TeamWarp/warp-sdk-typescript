@@ -9,18 +9,19 @@ export class Policies extends APIResource {
   /**
    * Get the time off policies for your company
    *
-   * @param {PolicyListParams} query - The parameters to send with the request.
+   * @param {PolicyListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<PolicyListResponse>} Success
    *
    * @example
    * ```ts
-   * const policy = await client.timeOff.policies.list({
-   *   limit: 'limit',
-   * });
+   * const policy = await client.timeOff.policies.list();
    * ```
    */
-  list(query: PolicyListParams, options?: RequestOptions): APIPromise<PolicyListResponse> {
+  list(
+    query: PolicyListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<PolicyListResponse> {
     return this._client.get('/v1/time_off/policies', { query, ...options });
   }
 
@@ -42,19 +43,23 @@ export class Policies extends APIResource {
 }
 
 export interface PolicyListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * @pattern ^top_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * @pattern ^top_
    */
-  beforeId?: string | null;
+  beforeId?: string;
 }
 
 export interface PolicyListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<PolicyListResponse.Data>;
 }

@@ -10,19 +10,21 @@ export class PaySplits extends APIResource {
   /**
    * List stored pay-split configurations, newest first. Defaults to active. Requires workers banking and profile read scopes plus the applicable US or global compensation read scope.
    *
-   * @param {PaySplitListParams} query - The parameters to send with the request.
+   * @param {PaySplitListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<PaySplitListResponse>} Success
    *
    * @example
    * ```ts
    * const paySplit = await client.paySplits.list({
-   *   limit: 'limit',
    *   statuses: ['active'],
    * });
    * ```
    */
-  list(query: PaySplitListParams, options?: RequestOptions): APIPromise<PaySplitListResponse> {
+  list(
+    query: PaySplitListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<PaySplitListResponse> {
     return this._client.get('/v1/pay_splits', { query, ...options });
   }
 
@@ -172,6 +174,7 @@ export interface PublicPaySplitPercentageAllocation {
   bankAccount: PublicBankAccountReference;
   /**
    * @minimum 0
+   * @maximum 9007199254740991
    */
   priority: number;
   /**
@@ -184,6 +187,7 @@ export interface PublicPaySplitAmountAllocation {
   bankAccount: PublicBankAccountReference;
   /**
    * @minimum 0
+   * @maximum 9007199254740991
    */
   priority: number;
   /**
@@ -224,6 +228,7 @@ export namespace PublicPaySplitAllocation {
     /**
      * minor units — cents, e.g. 2345 for $23.45
      * @minimum 0
+     * @maximum 9007199254740991
      */
     amount: number;
     currency:
@@ -304,6 +309,7 @@ export interface PublicPaySplitFixedAllocation {
   /**
    * minor units — cents, e.g. 2345 for $23.45
    * @minimum 0
+   * @maximum 9007199254740991
    */
   amount: number;
   currency:
@@ -379,36 +385,41 @@ export interface PublicPaySplitRemainderAllocation {
 }
 
 export interface PaySplitListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The tag of the bank account pay split.
    * @pattern ^nps_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The tag of the bank account pay split.
    * @pattern ^nps_
    */
-  beforeId?: string | null;
+  beforeId?: string;
   /**
    * Worker IDs as repeated parameters. Omit for all workers. Unknown or foreign IDs contribute no matches.
    * @minItems 1
    */
-  workerIds?: Array<string> | null;
+  workerIds?: Array<string>;
   /**
    * Configuration types as repeated parameters. Omit for all types.
    * @minItems 1
    */
-  types?: Array<'percentage' | 'amount'> | null;
+  types?: Array<'percentage' | 'amount'>;
   /**
    * Statuses as repeated parameters. Defaults to active; explicitly request inactive or both to include retained configurations.
+   * @default ["active"]
    * @minItems 1
    */
-  statuses: Array<PublicPaySplitStatus> | null;
+  statuses?: Array<PublicPaySplitStatus>;
 }
 
 export interface PaySplitListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<PublicPaySplit>;
 }

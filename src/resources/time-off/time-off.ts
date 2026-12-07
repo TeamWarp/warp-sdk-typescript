@@ -12,19 +12,17 @@ export class TimeOff extends APIResource {
   /**
    * Time off assignments are mappings between workers and time off policies. Useful for finding out which policies a worker is assigned to, or which workers are assigned to a given policy.
    *
-   * @param {TimeOffListAssignmentsParams} query - The parameters to send with the request.
+   * @param {TimeOffListAssignmentsParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<TimeOffListAssignmentsResponse>} Success
    *
    * @example
    * ```ts
-   * const timeOff = await client.timeOff.listAssignments({
-   *   limit: 'limit',
-   * });
+   * const timeOff = await client.timeOff.listAssignments();
    * ```
    */
   listAssignments(
-    query: TimeOffListAssignmentsParams,
+    query: TimeOffListAssignmentsParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<TimeOffListAssignmentsResponse> {
     return this._client.get('/v1/time_off/assignments', { query, ...options });
@@ -33,19 +31,17 @@ export class TimeOff extends APIResource {
   /**
    * Get worker remaining time-off balances.
    *
-   * @param {TimeOffListBalancesParams} query - The parameters to send with the request.
+   * @param {TimeOffListBalancesParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<TimeOffListBalancesResponse>} Success
    *
    * @example
    * ```ts
-   * const timeOff = await client.timeOff.listBalances({
-   *   limit: 'limit',
-   * });
+   * const timeOff = await client.timeOff.listBalances();
    * ```
    */
   listBalances(
-    query: TimeOffListBalancesParams,
+    query: TimeOffListBalancesParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<TimeOffListBalancesResponse> {
     return this._client.get('/v1/time_off/balances', { query, ...options });
@@ -54,19 +50,17 @@ export class TimeOff extends APIResource {
   /**
    * Get the time off requests that workers in your company have made.
    *
-   * @param {TimeOffListRequestsParams} query - The parameters to send with the request.
+   * @param {TimeOffListRequestsParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<TimeOffListRequestsResponse>} Success
    *
    * @example
    * ```ts
-   * const timeOff = await client.timeOff.listRequests({
-   *   limit: 'limit',
-   * });
+   * const timeOff = await client.timeOff.listRequests();
    * ```
    */
   listRequests(
-    query: TimeOffListRequestsParams,
+    query: TimeOffListRequestsParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<TimeOffListRequestsResponse> {
     return this._client.get('/v1/time_off/requests', { query, ...options });
@@ -74,23 +68,27 @@ export class TimeOff extends APIResource {
 }
 
 export interface TimeOffListAssignmentsParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The external-facing id of the worker assignment.
    * @pattern ^wrkasn_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The external-facing id of the worker assignment.
    * @pattern ^wrkasn_
    */
-  beforeId?: string | null;
-  policyIds?: Array<string> | null;
-  workerIds?: Array<string> | null;
+  beforeId?: string;
+  policyIds?: Array<string>;
+  workerIds?: Array<string>;
 }
 
 export interface TimeOffListAssignmentsResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<TimeOffListAssignmentsResponse.Data>;
 }
@@ -116,25 +114,29 @@ export namespace TimeOffListAssignmentsResponse {
 }
 
 export interface TimeOffListBalancesParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The external-facing id of the worker assignment.
    * @pattern ^wrkasn_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The external-facing id of the worker assignment.
    * @pattern ^wrkasn_
    */
-  beforeId?: string | null;
-  policyIds?: Array<string> | null;
-  workerIds?: Array<string> | null;
-  startDate?: string | null;
-  endDate?: string | null;
+  beforeId?: string;
+  policyIds?: Array<string>;
+  workerIds?: Array<string>;
+  startDate?: string;
+  endDate?: string;
 }
 
 export interface TimeOffListBalancesResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<TimeOffListBalancesResponse.Data>;
 }
@@ -160,20 +162,24 @@ export namespace TimeOffListBalancesResponse {
 }
 
 export interface TimeOffListRequestsParams {
-  limit: string | null;
-  afterId?: string | null;
-  beforeId?: string | null;
-  statuses?: Array<'pending' | 'approved' | 'denied'> | null;
-  policyIds?: Array<string> | null;
-  workerIds?: Array<string> | null;
-  startsOnOrAfter?: string | null;
-  startsBefore?: string | null;
-  endsOnOrAfter?: string | null;
-  endsBefore?: string | null;
+  limit?: string;
+  afterId?: string;
+  beforeId?: string;
+  statuses?: Array<'pending' | 'approved' | 'denied'>;
+  policyIds?: Array<string>;
+  workerIds?: Array<string>;
+  startsOnOrAfter?: string;
+  startsBefore?: string;
+  endsOnOrAfter?: string;
+  endsBefore?: string;
 }
 
 export interface TimeOffListRequestsResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<TimeOffListRequestsResponse.Data>;
 }

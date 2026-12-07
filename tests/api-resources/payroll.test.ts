@@ -11,9 +11,7 @@ describe.concurrent('resource payroll', () => {
     { operation: 'list', path: '/v1/payrolls' },
     'list: only required params',
     async () => {
-      const publicPayrollList = await client.payroll.list({
-        limit: 'limit',
-      });
+      const publicPayrollList = await client.payroll.list();
     },
   );
   smokeCase(
@@ -44,9 +42,7 @@ describe.concurrent('resource payroll', () => {
     { operation: 'listPaychecks', path: '/v1/paychecks' },
     'listPaychecks: only required params',
     async () => {
-      const publicPaycheckList = await client.payroll.listPaychecks({
-        limit: 'limit',
-      });
+      const publicPaycheckList = await client.payroll.listPaychecks();
     },
   );
   smokeCase(

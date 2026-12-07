@@ -11,9 +11,7 @@ describe.concurrent('resource payRates', () => {
     { operation: 'list', path: '/v1/pay_rates' },
     'list: only required params',
     async () => {
-      const payRate = await client.payRates.list({
-        limit: 'limit',
-      });
+      const payRate = await client.payRates.list();
     },
   );
   smokeCase(

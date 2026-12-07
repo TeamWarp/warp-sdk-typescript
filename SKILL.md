@@ -36,10 +36,7 @@ const client = new Warp({
   apiKey: process.env['WARP_API_KEY'], // defaults to the WARP_API_KEY env var
 });
 
-const healthPlan = await client.benefits.healthPlans.list({
-  limit: 'limit',
-  statuses: ['active'],
-});
+const healthPlan = await client.benefits.healthPlans.list();
 
 console.log(healthPlan);
 ```
@@ -54,10 +51,7 @@ Non-success responses throw generated API errors. Error objects expose status, h
 import { APIError } from 'warp-hr';
 
 try {
-  const healthPlan = await client.benefits.healthPlans.list({
-    limit: 'limit',
-    statuses: ['active'],
-  });
+  const healthPlan = await client.benefits.healthPlans.list();
 } catch (err) {
   if (err instanceof APIError) {
     console.log(err.status, err.name, err.headers);

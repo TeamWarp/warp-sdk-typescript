@@ -49,9 +49,6 @@ export interface PublicCompany {
    * @pattern ^\S[\s\S]*\S$|^\S$|^$
    */
   legalName: string;
-  /**
-   * @pattern ^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$
-   */
   website: string;
   phone: string;
   /**

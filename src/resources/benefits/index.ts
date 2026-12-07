@@ -12,7 +12,6 @@ export type {
 export { RetirementPlans } from './retirement-plans';
 export type {
   PublicRetirementPlan,
-  PublicRetirementPlan1,
   PublicRetirementPlanProvider,
   PublicRetirementPlanStatus,
   RetirementPlanListParams,
@@ -23,7 +22,6 @@ export type {
 export { Deductions } from './deductions';
 export type {
   PublicBenefitDeduction,
-  PublicBenefitDeduction1,
   PublicWorkerReference,
   PublicBenefitDeductionCategory,
   PublicBenefitDeductionPlan,

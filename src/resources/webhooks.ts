@@ -2175,6 +2175,7 @@ export namespace OfferCreatedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -2350,6 +2351,7 @@ export namespace OfferCreatedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -2526,6 +2528,7 @@ export namespace OfferCreatedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -2701,6 +2704,7 @@ export namespace OfferCreatedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -2875,14 +2879,17 @@ export namespace OfferCreatedWebhookEvent {
       export interface Stock {
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         options: number;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         vestingScheduleMonths: number | null;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         cliffMonths: number | null;
       }
@@ -3283,6 +3290,7 @@ export namespace OfferSignatureRequestedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -3458,6 +3466,7 @@ export namespace OfferSignatureRequestedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -3634,6 +3643,7 @@ export namespace OfferSignatureRequestedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -3809,6 +3819,7 @@ export namespace OfferSignatureRequestedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -3983,14 +3994,17 @@ export namespace OfferSignatureRequestedWebhookEvent {
       export interface Stock {
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         options: number;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         vestingScheduleMonths: number | null;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         cliffMonths: number | null;
       }
@@ -4391,6 +4405,7 @@ export namespace OfferSentWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -4566,6 +4581,7 @@ export namespace OfferSentWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -4742,6 +4758,7 @@ export namespace OfferSentWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -4917,6 +4934,7 @@ export namespace OfferSentWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -5091,14 +5109,17 @@ export namespace OfferSentWebhookEvent {
       export interface Stock {
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         options: number;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         vestingScheduleMonths: number | null;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         cliffMonths: number | null;
       }
@@ -5499,6 +5520,7 @@ export namespace OfferViewedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -5674,6 +5696,7 @@ export namespace OfferViewedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -5850,6 +5873,7 @@ export namespace OfferViewedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -6025,6 +6049,7 @@ export namespace OfferViewedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -6199,14 +6224,17 @@ export namespace OfferViewedWebhookEvent {
       export interface Stock {
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         options: number;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         vestingScheduleMonths: number | null;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         cliffMonths: number | null;
       }
@@ -6607,6 +6635,7 @@ export namespace OfferAcceptedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -6782,6 +6811,7 @@ export namespace OfferAcceptedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -6958,6 +6988,7 @@ export namespace OfferAcceptedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -7133,6 +7164,7 @@ export namespace OfferAcceptedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -7307,14 +7339,17 @@ export namespace OfferAcceptedWebhookEvent {
       export interface Stock {
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         options: number;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         vestingScheduleMonths: number | null;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         cliffMonths: number | null;
       }
@@ -7715,6 +7750,7 @@ export namespace OfferVoidedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -7890,6 +7926,7 @@ export namespace OfferVoidedWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -8066,6 +8103,7 @@ export namespace OfferVoidedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -8241,6 +8279,7 @@ export namespace OfferVoidedWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -8415,14 +8454,17 @@ export namespace OfferVoidedWebhookEvent {
       export interface Stock {
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         options: number;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         vestingScheduleMonths: number | null;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         cliffMonths: number | null;
       }
@@ -8823,6 +8865,7 @@ export namespace OfferExpiredWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -8998,6 +9041,7 @@ export namespace OfferExpiredWebhookEvent {
           /**
            * minor units — cents, e.g. 2345 for $23.45
            * @minimum 0
+           * @maximum 9007199254740991
            */
           amount: number;
           currency:
@@ -9174,6 +9218,7 @@ export namespace OfferExpiredWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -9349,6 +9394,7 @@ export namespace OfferExpiredWebhookEvent {
         /**
          * minor units — cents, e.g. 2345 for $23.45
          * @minimum 0
+         * @maximum 9007199254740991
          */
         amount: number;
         currency:
@@ -9523,14 +9569,17 @@ export namespace OfferExpiredWebhookEvent {
       export interface Stock {
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         options: number;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         vestingScheduleMonths: number | null;
         /**
          * @minimum 0
+         * @maximum 9007199254740991
          */
         cliffMonths: number | null;
       }
