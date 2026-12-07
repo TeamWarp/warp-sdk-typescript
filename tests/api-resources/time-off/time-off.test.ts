@@ -11,9 +11,7 @@ describe.concurrent('resource timeOff', () => {
     { operation: 'listAssignments', path: '/v1/time_off/assignments' },
     'listAssignments: only required params',
     async () => {
-      const timeOff = await client.timeOff.listAssignments({
-        limit: 'limit',
-      });
+      const timeOff = await client.timeOff.listAssignments();
     },
   );
   smokeCase(
@@ -35,9 +33,7 @@ describe.concurrent('resource timeOff', () => {
     { operation: 'listBalances', path: '/v1/time_off/balances' },
     'listBalances: only required params',
     async () => {
-      const timeOff = await client.timeOff.listBalances({
-        limit: 'limit',
-      });
+      const timeOff = await client.timeOff.listBalances();
     },
   );
   smokeCase(
@@ -61,9 +57,7 @@ describe.concurrent('resource timeOff', () => {
     { operation: 'listRequests', path: '/v1/time_off/requests' },
     'listRequests: only required params',
     async () => {
-      const timeOff = await client.timeOff.listRequests({
-        limit: 'limit',
-      });
+      const timeOff = await client.timeOff.listRequests();
     },
   );
   smokeCase(

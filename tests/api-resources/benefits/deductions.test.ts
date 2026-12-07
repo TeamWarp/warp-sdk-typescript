@@ -11,10 +11,7 @@ describe.concurrent('resource deductions', () => {
     { operation: 'list', path: '/v1/benefits/deductions' },
     'list: only required params',
     async () => {
-      const deduction = await client.benefits.deductions.list({
-        limit: 'limit',
-        statuses: ['active'],
-      });
+      const deduction = await client.benefits.deductions.list();
     },
   );
   smokeCase(
@@ -40,7 +37,7 @@ describe.concurrent('resource deductions', () => {
     { operation: 'create', path: '/v1/benefits/deductions' },
     'create: only required params',
     async () => {
-      const publicBenefitDeduction1 = await client.benefits.deductions.create({
+      const publicBenefitDeduction = await client.benefits.deductions.create({
         workerId: 'wrk_1234',
         type: 'medical',
         calculation: {
@@ -64,7 +61,7 @@ describe.concurrent('resource deductions', () => {
     { operation: 'create', path: '/v1/benefits/deductions' },
     'create: required and optional params',
     async () => {
-      const publicBenefitDeduction1 = await client.benefits.deductions.create({
+      const publicBenefitDeduction = await client.benefits.deductions.create({
         workerId: 'wrk_1234',
         type: 'medical',
         plan: {

@@ -11,9 +11,7 @@ describe.concurrent('resource workplaces', () => {
     { operation: 'list', path: '/v1/workplaces' },
     'list: only required params',
     async () => {
-      const workplace = await client.workplaces.list({
-        limit: 'limit',
-      });
+      const workplace = await client.workplaces.list();
     },
   );
   smokeCase(

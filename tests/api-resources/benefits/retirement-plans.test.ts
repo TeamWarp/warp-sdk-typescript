@@ -11,10 +11,7 @@ describe.concurrent('resource retirementPlans', () => {
     { operation: 'list', path: '/v1/benefits/retirement_plans' },
     'list: only required params',
     async () => {
-      const retirementPlan = await client.benefits.retirementPlans.list({
-        limit: 'limit',
-        statuses: ['active'],
-      });
+      const retirementPlan = await client.benefits.retirementPlans.list();
     },
   );
   smokeCase(
@@ -36,7 +33,7 @@ describe.concurrent('resource retirementPlans', () => {
     { operation: 'create', path: '/v1/benefits/retirement_plans' },
     'create',
     async () => {
-      const publicRetirementPlan1 = await client.benefits.retirementPlans.create({
+      const publicRetirementPlan = await client.benefits.retirementPlans.create({
         type: '401k',
         name: 'x',
         effectiveStartDate: '',

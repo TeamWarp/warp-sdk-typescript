@@ -283,6 +283,8 @@ export namespace PublicCustomFieldValueOutput {
     type: 'currency';
     /**
      * Integer base units of currencyCode (e.g. cents).
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
      */
     amount: number;
     currencyCode:
@@ -422,6 +424,8 @@ export interface CurrencyCustomFieldValue {
   type: 'currency';
   /**
    * Integer base units of currencyCode (e.g. cents).
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
    */
   amount: number;
   currencyCode:
@@ -757,8 +761,8 @@ export interface CustomFieldArchiveOptionResponse {
 }
 
 export interface CustomFieldListValuesParams {
-  workerIds?: Array<string> | null;
-  fieldIds?: Array<string> | null;
+  workerIds?: Array<string>;
+  fieldIds?: Array<string>;
 }
 
 export type CustomFieldListValuesResponse =
@@ -836,6 +840,8 @@ export namespace CustomFieldUpsertValueParams {
     type: 'currency';
     /**
      * Integer base units of currencyCode (e.g. cents).
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
      */
     amount: number;
     currencyCode:

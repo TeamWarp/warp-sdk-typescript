@@ -16,7 +16,6 @@ import * as RetirementPlansAPI from './retirement-plans';
 import {
   RetirementPlans,
   type PublicRetirementPlan,
-  type PublicRetirementPlan1,
   type PublicRetirementPlanProvider,
   type PublicRetirementPlanStatus,
   type RetirementPlanListResponse,
@@ -28,7 +27,6 @@ import * as DeductionsAPI from './deductions';
 import {
   Deductions,
   type PublicBenefitDeduction,
-  type PublicBenefitDeduction1,
   type PublicWorkerReference,
   type PublicBenefitDeductionCategory,
   type PublicBenefitDeductionPlan,
@@ -68,7 +66,6 @@ export declare namespace Benefits {
   export {
     RetirementPlans as RetirementPlans,
     type PublicRetirementPlan as PublicRetirementPlan,
-    type PublicRetirementPlan1 as PublicRetirementPlan1,
     type PublicRetirementPlanProvider as PublicRetirementPlanProvider,
     type PublicRetirementPlanStatus as PublicRetirementPlanStatus,
     type RetirementPlanListResponse as RetirementPlanListResponse,
@@ -80,7 +77,6 @@ export declare namespace Benefits {
   export {
     Deductions as Deductions,
     type PublicBenefitDeduction as PublicBenefitDeduction,
-    type PublicBenefitDeduction1 as PublicBenefitDeduction1,
     type PublicWorkerReference as PublicWorkerReference,
     type PublicBenefitDeductionCategory as PublicBenefitDeductionCategory,
     type PublicBenefitDeductionPlan as PublicBenefitDeductionPlan,

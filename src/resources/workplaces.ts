@@ -9,18 +9,19 @@ export class Workplaces extends APIResource {
   /**
    * List all workplaces for your company.
    *
-   * @param {WorkplaceListParams} query - The parameters to send with the request.
+   * @param {WorkplaceListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<WorkplaceListResponse>} Success
    *
    * @example
    * ```ts
-   * const workplace = await client.workplaces.list({
-   *   limit: 'limit',
-   * });
+   * const workplace = await client.workplaces.list();
    * ```
    */
-  list(query: WorkplaceListParams, options?: RequestOptions): APIPromise<WorkplaceListResponse> {
+  list(
+    query: WorkplaceListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<WorkplaceListResponse> {
     return this._client.get('/v1/workplaces', { query, ...options });
   }
 
@@ -73,21 +74,25 @@ export class Workplaces extends APIResource {
 }
 
 export interface WorkplaceListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * Public workplace identifier
    * @pattern ^wkp_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * Public workplace identifier
    * @pattern ^wkp_
    */
-  beforeId?: string | null;
+  beforeId?: string;
 }
 
 export interface WorkplaceListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<WorkplaceListResponse.Data>;
 }

@@ -112,10 +112,7 @@ List company health plans. Defaults to active plans. A plan whose effectiveEndDa
 | Response | [`HealthPlanListResponse`](./src/resources/benefits/health-plans.ts) |
 
 ```ts
-const healthPlan = await client.benefits.healthPlans.list({
-  limit: 'limit',
-  statuses: ['active'],
-});
+const healthPlan = await client.benefits.healthPlans.list();
 ```
 
 #### Get Health Plan
@@ -144,10 +141,7 @@ List company retirement plans. Defaults to active plans. A plan whose effectiveE
 | Response | [`RetirementPlanListResponse`](./src/resources/benefits/retirement-plans.ts) |
 
 ```ts
-const retirementPlan = await client.benefits.retirementPlans.list({
-  limit: 'limit',
-  statuses: ['active'],
-});
+const retirementPlan = await client.benefits.retirementPlans.list();
 ```
 
 #### Create Retirement Plan
@@ -157,10 +151,10 @@ Create a retirement plan for a company on the manual or PayKonnect retirement ch
 | Direction | Type |
 | --- | --- |
 | Request | [`RetirementPlanCreateParams`](./src/resources/benefits/retirement-plans.ts) |
-| Response | [`PublicRetirementPlan1`](./src/resources/benefits/retirement-plans.ts) |
+| Response | [`PublicRetirementPlan`](./src/resources/benefits/retirement-plans.ts) |
 
 ```ts
-const publicRetirementPlan1 = await client.benefits.retirementPlans.create({
+const publicRetirementPlan = await client.benefits.retirementPlans.create({
   type: '401k',
   name: 'x',
   effectiveStartDate: '',
@@ -206,10 +200,7 @@ List current payroll benefit deductions. Defaults to active deductions. A deduct
 | Response | [`DeductionListResponse`](./src/resources/benefits/deductions.ts) |
 
 ```ts
-const deduction = await client.benefits.deductions.list({
-  limit: 'limit',
-  statuses: ['active'],
-});
+const deduction = await client.benefits.deductions.list();
 ```
 
 #### Create Benefit Deduction
@@ -219,10 +210,10 @@ Create a benefit deduction for a worker.
 | Direction | Type |
 | --- | --- |
 | Request | [`DeductionCreateParams`](./src/resources/benefits/deductions.ts) |
-| Response | [`PublicBenefitDeduction1`](./src/resources/benefits/deductions.ts) |
+| Response | [`PublicBenefitDeduction`](./src/resources/benefits/deductions.ts) |
 
 ```ts
-const publicBenefitDeduction1 = await client.benefits.deductions.create({
+const publicBenefitDeduction = await client.benefits.deductions.create({
   workerId: 'wrk_1234',
   type: 'medical',
   calculation: {
@@ -463,9 +454,7 @@ List all departments for your company.
 | Response | [`DepartmentListResponse`](./src/resources/departments.ts) |
 
 ```ts
-const department = await client.departments.list({
-  limit: 'limit',
-});
+const department = await client.departments.list();
 ```
 
 ### Create Department
@@ -510,9 +499,7 @@ List current and retained company I-9 verifications in all workflow states, newe
 | Response | [`I9VerificationListResponse`](./src/resources/i9-verifications.ts) |
 
 ```ts
-const i9Verification = await client.i9Verifications.list({
-  limit: 'limit',
-});
+const i9Verification = await client.i9Verifications.list();
 ```
 
 ### Get I-9 verification
@@ -541,9 +528,7 @@ List stored worker bank accounts, newest first. Requires workers banking and pro
 | Response | [`BankAccountListResponse`](./src/resources/bank-accounts.ts) |
 
 ```ts
-const bankAccount = await client.bankAccounts.list({
-  limit: 'limit',
-});
+const bankAccount = await client.bankAccounts.list();
 ```
 
 ### Get bank account
@@ -588,9 +573,7 @@ List the candidate offers for your company.
 | Response | [`OfferListResponse`](./src/resources/offers.ts) |
 
 ```ts
-const offer = await client.offers.list({
-  limit: 'limit',
-});
+const offer = await client.offers.list();
 ```
 
 ### Create Offer
@@ -678,9 +661,7 @@ List pay rates visible to the API key. Results may be filtered by worker, effect
 | Response | [`PayRateListResponse`](./src/resources/pay-rates/pay-rates.ts) |
 
 ```ts
-const payRate = await client.payRates.list({
-  limit: 'limit',
-});
+const payRate = await client.payRates.list();
 ```
 
 ### Get Pay Rate
@@ -747,7 +728,6 @@ List stored pay-split configurations, newest first. Defaults to active. Requires
 
 ```ts
 const paySplit = await client.paySplits.list({
-  limit: 'limit',
   statuses: ['active'],
 });
 ```
@@ -778,9 +758,7 @@ List payroll summaries newest first with stable cursor ordering. Every amount in
 | Response | [`PublicPayrollList`](./src/resources/payroll.ts) |
 
 ```ts
-const publicPayrollList = await client.payroll.list({
-  limit: 'limit',
-});
+const publicPayrollList = await client.payroll.list();
 ```
 
 ### Get Payroll
@@ -805,9 +783,7 @@ List per-worker paycheck summaries newest first with stable cursor ordering. By 
 | Response | [`PublicPaycheckList`](./src/resources/payroll.ts) |
 
 ```ts
-const publicPaycheckList = await client.payroll.listPaychecks({
-  limit: 'limit',
-});
+const publicPaycheckList = await client.payroll.listPaychecks();
 ```
 
 ### Get Paycheck
@@ -836,9 +812,7 @@ Time off assignments are mappings between workers and time off policies. Useful 
 | Response | [`TimeOffListAssignmentsResponse`](./src/resources/time-off/time-off.ts) |
 
 ```ts
-const timeOff = await client.timeOff.listAssignments({
-  limit: 'limit',
-});
+const timeOff = await client.timeOff.listAssignments();
 ```
 
 ### List Time Off Balances
@@ -851,9 +825,7 @@ Get worker remaining time-off balances.
 | Response | [`TimeOffListBalancesResponse`](./src/resources/time-off/time-off.ts) |
 
 ```ts
-const timeOff = await client.timeOff.listBalances({
-  limit: 'limit',
-});
+const timeOff = await client.timeOff.listBalances();
 ```
 
 ### List Time Off Requests
@@ -866,9 +838,7 @@ Get the time off requests that workers in your company have made.
 | Response | [`TimeOffListRequestsResponse`](./src/resources/time-off/time-off.ts) |
 
 ```ts
-const timeOff = await client.timeOff.listRequests({
-  limit: 'limit',
-});
+const timeOff = await client.timeOff.listRequests();
 ```
 
 ### `TimeOff Policies`
@@ -885,9 +855,7 @@ Get the time off policies for your company
 | Response | [`PolicyListResponse`](./src/resources/time-off/policies.ts) |
 
 ```ts
-const policy = await client.timeOff.policies.list({
-  limit: 'limit',
-});
+const policy = await client.timeOff.policies.list();
 ```
 
 #### Get Time Off Policy
@@ -962,9 +930,7 @@ List all workers. Workers include anyone employed by the company, whether US or 
 | Response | [`WorkerListResponse`](./src/resources/workers.ts) |
 
 ```ts
-const worker = await client.workers.list({
-  limit: 'limit',
-});
+const worker = await client.workers.list();
 ```
 
 ### Create Employee
@@ -1045,9 +1011,7 @@ List all workplaces for your company.
 | Response | [`WorkplaceListResponse`](./src/resources/workplaces.ts) |
 
 ```ts
-const workplace = await client.workplaces.list({
-  limit: 'limit',
-});
+const workplace = await client.workplaces.list();
 ```
 
 ### Create Workplace

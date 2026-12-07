@@ -11,9 +11,7 @@ describe.concurrent('resource offers', () => {
     { operation: 'list', path: '/v1/offers' },
     'list: only required params',
     async () => {
-      const offer = await client.offers.list({
-        limit: 'limit',
-      });
+      const offer = await client.offers.list();
     },
   );
   smokeCase(

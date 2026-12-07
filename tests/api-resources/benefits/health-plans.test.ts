@@ -11,10 +11,7 @@ describe.concurrent('resource healthPlans', () => {
     { operation: 'list', path: '/v1/benefits/health_plans' },
     'list: only required params',
     async () => {
-      const healthPlan = await client.benefits.healthPlans.list({
-        limit: 'limit',
-        statuses: ['active'],
-      });
+      const healthPlan = await client.benefits.healthPlans.list();
     },
   );
   smokeCase(

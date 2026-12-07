@@ -11,9 +11,7 @@ describe.concurrent('resource bankAccounts', () => {
     { operation: 'list', path: '/v1/bank_accounts' },
     'list: only required params',
     async () => {
-      const bankAccount = await client.bankAccounts.list({
-        limit: 'limit',
-      });
+      const bankAccount = await client.bankAccounts.list();
     },
   );
   smokeCase(

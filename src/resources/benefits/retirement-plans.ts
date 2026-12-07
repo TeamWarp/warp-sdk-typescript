@@ -9,19 +9,19 @@ export class RetirementPlans extends APIResource {
   /**
    * List company retirement plans. Defaults to active plans. A plan whose effectiveEndDate has elapsed is reported and filtered as terminated.
    *
-   * @param {RetirementPlanListParams} query - The parameters to send with the request.
+   * @param {RetirementPlanListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<RetirementPlanListResponse>} Success
    *
    * @example
    * ```ts
-   * const retirementPlan = await client.benefits.retirementPlans.list({
-   *   limit: 'limit',
-   *   statuses: ['active'],
-   * });
+   * const retirementPlan = await client.benefits.retirementPlans.list();
    * ```
    */
-  list(query: RetirementPlanListParams, options?: RequestOptions): APIPromise<RetirementPlanListResponse> {
+  list(
+    query: RetirementPlanListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<RetirementPlanListResponse> {
     return this._client.get('/v1/benefits/retirement_plans', { query, ...options });
   }
 
@@ -30,18 +30,18 @@ export class RetirementPlans extends APIResource {
    *
    * @param {RetirementPlanCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<PublicRetirementPlan1>}
+   * @returns {APIPromise<PublicRetirementPlan>}
    *
    * @example
    * ```ts
-   * const publicRetirementPlan1 = await client.benefits.retirementPlans.create({
+   * const publicRetirementPlan = await client.benefits.retirementPlans.create({
    *   type: '401k',
    *   name: 'x',
    *   effectiveStartDate: '',
    * });
    * ```
    */
-  create(body: RetirementPlanCreateParams, options?: RequestOptions): APIPromise<PublicRetirementPlan1> {
+  create(body: RetirementPlanCreateParams, options?: RequestOptions): APIPromise<PublicRetirementPlan> {
     return this._client.post('/v1/benefits/retirement_plans', { body, ...options });
   }
 
@@ -121,43 +121,6 @@ export interface PublicRetirementPlan {
 }
 
 /**
- * A company retirement plan available through Warp.
- */
-export interface PublicRetirementPlan1 {
-  /**
-   * The tag of a company retirement plan.
-   * @pattern ^crpl_
-   */
-  id: string;
-  /**
-   * The retirement plan type.
-   */
-  type: '401k' | 'roth_401k' | '403b' | 'roth_403b' | '457' | 'roth_457' | 'simple_ira' | 'roth_simple_ira';
-  /**
-   * The company-facing plan name.
-   */
-  name: string;
-  /**
-   * The system administering the plan. Manual plans are administered by the company outside a connected provider. PayKonnect plans are kept in sync by PayKonnect.
-   */
-  provider: PublicRetirementPlanProvider;
-  /**
-   * @pattern ^\d{4}-\d{2}-\d{2}$
-   */
-  effectiveStartDate: string;
-  /**
-   * @pattern ^\d{4}-\d{2}-\d{2}$
-   */
-  effectiveEndDate: string | null;
-  /**
-   * The public lifecycle status of a retirement plan.
-   */
-  status: PublicRetirementPlanStatus;
-  createdAt: string;
-  updatedAt: string;
-}
-
-/**
  * The system administering the plan. Manual plans are administered by the company outside a connected provider. PayKonnect plans are kept in sync by PayKonnect.
  */
 export type PublicRetirementPlanProvider = 'manual' | 'human_interest' | 'accrue' | 'paykonnect';
@@ -168,25 +131,29 @@ export type PublicRetirementPlanProvider = 'manual' | 'human_interest' | 'accrue
 export type PublicRetirementPlanStatus = 'active' | 'terminated';
 
 export interface RetirementPlanListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The tag of a company retirement plan.
    * @pattern ^crpl_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The tag of a company retirement plan.
    * @pattern ^crpl_
    */
-  beforeId?: string | null;
+  beforeId?: string;
   types?: Array<
     '401k' | 'roth_401k' | '403b' | 'roth_403b' | '457' | 'roth_457' | 'simple_ira' | 'roth_simple_ira'
-  > | null;
-  statuses: Array<PublicRetirementPlanStatus> | null;
+  >;
+  statuses?: Array<PublicRetirementPlanStatus>;
 }
 
 export interface RetirementPlanListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<PublicRetirementPlan>;
 }
@@ -222,7 +189,6 @@ export interface RetirementPlanUpdateParams {
 export declare namespace RetirementPlans {
   export {
     type PublicRetirementPlan as PublicRetirementPlan,
-    type PublicRetirementPlan1 as PublicRetirementPlan1,
     type PublicRetirementPlanProvider as PublicRetirementPlanProvider,
     type PublicRetirementPlanStatus as PublicRetirementPlanStatus,
     type RetirementPlanListResponse as RetirementPlanListResponse,

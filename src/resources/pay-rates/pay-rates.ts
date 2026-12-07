@@ -19,18 +19,19 @@ export class PayRates extends APIResource {
   /**
    * List pay rates visible to the API key. Results may be filtered by worker, effective start date, or regular/additional type. US and global worker rates require their corresponding compensation read scopes.
    *
-   * @param {PayRateListParams} query - The parameters to send with the request.
+   * @param {PayRateListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<PayRateListResponse>} Success
    *
    * @example
    * ```ts
-   * const payRate = await client.payRates.list({
-   *   limit: 'limit',
-   * });
+   * const payRate = await client.payRates.list();
    * ```
    */
-  list(query: PayRateListParams, options?: RequestOptions): APIPromise<PayRateListResponse> {
+  list(
+    query: PayRateListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<PayRateListResponse> {
     return this._client.get('/v1/pay_rates', { query, ...options });
   }
 
@@ -75,6 +76,7 @@ export interface PublicPayRate {
   /**
    * minor units — cents, e.g. 2345 for $23.45
    * @minimum 0
+   * @maximum 9007199254740991
    */
   amount: number;
   currency:
@@ -208,40 +210,44 @@ export type PublicPayRateType = 'regular' | 'additional';
 export type PublicPayRatePer = 'year' | 'month' | 'week' | 'hour';
 
 export interface PayRateListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The tag of the pay rate.
    * @pattern ^pyr_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The tag of the pay rate.
    * @pattern ^pyr_
    */
-  beforeId?: string | null;
+  beforeId?: string;
   /**
    * Only return pay rates assigned to this worker.
    * @pattern ^wrk_
    */
-  workerId?: string | null;
+  workerId?: string;
   /**
    * Only return pay rates whose effective start date is on or after this date.
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
-  effectiveOnOrAfter?: string | null;
+  effectiveOnOrAfter?: string;
   /**
    * Only return pay rates whose effective start date is before this date.
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
-  effectiveBefore?: string | null;
+  effectiveBefore?: string;
   /**
    * Only return regular or additional pay rates of this type.
    */
-  type?: PublicPayRateType | null;
+  type?: PublicPayRateType;
 }
 
 export interface PayRateListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<PublicPayRate>;
 }

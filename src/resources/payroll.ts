@@ -9,18 +9,19 @@ export class Payroll extends APIResource {
   /**
    * List payroll summaries newest first with stable cursor ordering. Every amount in totals is expressed in fundingCurrency, the currency the employer uses to fund the payroll. Line-derived categories are converted and rounded per paycheck before aggregation, while netPay remains provider-authoritative. Payroll type visibility follows the API key permissions. All lifecycle statuses are included unless statuses are provided.
    *
-   * @param {PayrollListParams} query - The parameters to send with the request.
+   * @param {PayrollListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<PublicPayrollList>}
    *
    * @example
    * ```ts
-   * const publicPayrollList = await client.payroll.list({
-   *   limit: 'limit',
-   * });
+   * const publicPayrollList = await client.payroll.list();
    * ```
    */
-  list(query: PayrollListParams, options?: RequestOptions): APIPromise<PublicPayrollList> {
+  list(
+    query: PayrollListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<PublicPayrollList> {
     return this._client.get('/v1/payrolls', { query, ...options });
   }
 
@@ -43,18 +44,19 @@ export class Payroll extends APIResource {
   /**
    * List per-worker paycheck summaries newest first with stable cursor ordering. By default, the response includes every worker type visible to the API key, including US W-2 employees, US 1099 contractors, and global contractors; use workerTypes to narrow the results. Payroll type visibility follows the API key permissions. All lifecycle statuses are included unless statuses are provided.
    *
-   * @param {PayrollListPaychecksParams} query - The parameters to send with the request.
+   * @param {PayrollListPaychecksParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<PublicPaycheckList>}
    *
    * @example
    * ```ts
-   * const publicPaycheckList = await client.payroll.listPaychecks({
-   *   limit: 'limit',
-   * });
+   * const publicPaycheckList = await client.payroll.listPaychecks();
    * ```
    */
-  listPaychecks(query: PayrollListPaychecksParams, options?: RequestOptions): APIPromise<PublicPaycheckList> {
+  listPaychecks(
+    query: PayrollListPaychecksParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<PublicPaycheckList> {
     return this._client.get('/v1/paychecks', { query, ...options });
   }
 
@@ -80,6 +82,10 @@ export class Payroll extends APIResource {
  */
 export interface PublicPayrollList {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: unknown;
 }
@@ -125,6 +131,7 @@ export interface PublicPayrollDetail {
   approvalDeadline: string | null;
   /**
    * @minimum 0
+   * @maximum 9007199254740991
    */
   paycheckCount: number;
   /**
@@ -147,6 +154,10 @@ export interface PublicPayrollDetail {
  */
 export interface PublicPaycheckList {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: unknown;
 }
@@ -393,6 +404,7 @@ export interface PublicPayrollSummary {
   approvalDeadline: string | null;
   /**
    * @minimum 0
+   * @maximum 9007199254740991
    */
   paycheckCount: number;
   /**
@@ -1605,112 +1617,112 @@ export interface PayrollListParams {
   /**
    * The maximum number of payrolls to return, from 1 to 50.
    */
-  limit: string | null;
+  limit?: string;
   /**
    * Return payrolls after this payroll ID in the stable cursor order. Cannot be used with beforeId.
    * @pattern ^pay_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * Return payrolls before this payroll ID in the stable cursor order. Cannot be used with afterId.
    * @pattern ^pay_
    */
-  beforeId?: string | null;
+  beforeId?: string;
   /**
    * Payroll calculation types to include.
    */
-  types?: Array<PublicPayrollType> | null;
+  types?: Array<PublicPayrollType>;
   /**
    * Payroll subtypes to include.
    */
-  subtypes?: Array<PublicPayrollSubtype> | null;
+  subtypes?: Array<PublicPayrollSubtype>;
   /**
    * Lifecycle statuses to include. Omit to include every status.
    */
-  statuses?: Array<PublicPayrollStatus> | null;
+  statuses?: Array<PublicPayrollStatus>;
   /**
    * Pay cadences to include.
    */
-  payFrequencies?: Array<PublicPayFrequency> | null;
+  payFrequencies?: Array<PublicPayFrequency>;
   /**
    * Inclusive start of the half-open payday range.
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
-  paydayOnOrAfter?: string | null;
+  paydayOnOrAfter?: string;
   /**
    * Exclusive end of the half-open payday range.
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
-  paydayBefore?: string | null;
+  paydayBefore?: string;
   /**
    * Inclusive start of the half-open pay-period-end range.
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
-  payPeriodEndOnOrAfter?: string | null;
+  payPeriodEndOnOrAfter?: string;
   /**
    * Exclusive end of the half-open pay-period-end range.
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
-  payPeriodEndBefore?: string | null;
+  payPeriodEndBefore?: string;
 }
 
 export interface PayrollListPaychecksParams {
   /**
    * The maximum number of paychecks to return, from 1 to 50.
    */
-  limit: string | null;
+  limit?: string;
   /**
    * Return paychecks after this paycheck ID in the stable cursor order. Cannot be used with beforeId.
    * @pattern ^pyc_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * Return paychecks before this paycheck ID in the stable cursor order. Cannot be used with afterId.
    * @pattern ^pyc_
    */
-  beforeId?: string | null;
+  beforeId?: string;
   /**
    * Payrolls whose paychecks should be included.
    */
-  payrollIds?: Array<string> | null;
+  payrollIds?: Array<string>;
   /**
    * Workers whose paychecks should be included.
    */
-  workerIds?: Array<string> | null;
+  workerIds?: Array<string>;
   /**
    * Worker classifications in effect for the paycheck to include. Omit to include every worker type visible to the API key.
    */
-  workerTypes?: Array<'us_w2' | 'us_1099' | 'global_contractor' | 'eor_employee'> | null;
+  workerTypes?: Array<'us_w2' | 'us_1099' | 'global_contractor' | 'eor_employee'>;
   /**
    * Payroll calculation types to include, subject to the API key permissions.
    */
-  payrollTypes?: Array<PublicPayrollType> | null;
+  payrollTypes?: Array<PublicPayrollType>;
   /**
    * Lifecycle statuses to include. Omit to include every status.
    */
-  statuses?: Array<PublicPaycheckStatus> | null;
+  statuses?: Array<PublicPaycheckStatus>;
   /**
    * Payment methods to include.
    */
-  paymentMethods?: Array<PublicPaycheckPaymentMethod> | null;
+  paymentMethods?: Array<PublicPaycheckPaymentMethod>;
   /**
    * Paycheck compensation currencies to include.
    */
-  compensationCurrencies?: Array<PublicPayrollCurrency> | null;
+  compensationCurrencies?: Array<PublicPayrollCurrency>;
   /**
    * Pay cadences to include.
    */
-  payFrequencies?: Array<PublicPayFrequency> | null;
+  payFrequencies?: Array<PublicPayFrequency>;
   /**
    * Inclusive start of the half-open payday range.
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
-  paydayOnOrAfter?: string | null;
+  paydayOnOrAfter?: string;
   /**
    * Exclusive end of the half-open payday range.
    * @pattern ^\d{4}-\d{2}-\d{2}$
    */
-  paydayBefore?: string | null;
+  paydayBefore?: string;
 }
 export declare namespace Payroll {
   export {

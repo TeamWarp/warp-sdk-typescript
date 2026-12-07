@@ -79,18 +79,19 @@ export class Workers extends APIResource {
   /**
    * List all workers. Workers include anyone employed by the company, whether US or international, full-time employees or contractors.
    *
-   * @param {WorkerListParams} query - The parameters to send with the request.
+   * @param {WorkerListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<WorkerListResponse>} Success
    *
    * @example
    * ```ts
-   * const worker = await client.workers.list({
-   *   limit: 'limit',
-   * });
+   * const worker = await client.workers.list();
    * ```
    */
-  list(query: WorkerListParams, options?: RequestOptions): APIPromise<WorkerListResponse> {
+  list(
+    query: WorkerListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<WorkerListResponse> {
     return this._client.get('/v1/workers', { query, ...options });
   }
 
@@ -467,6 +468,7 @@ export interface PublicWorkerCompensation {
   /**
    * minor units — cents, e.g. 2345 for $23.45
    * @minimum 0
+   * @maximum 9007199254740991
    */
   amount: number;
   currency:
@@ -655,6 +657,8 @@ export namespace PublicWorkerCustomField {
     display: string | null;
     /**
      * The amount in integer base units of currencyCode (e.g. cents); null when unset or when the field is redacted for this API key.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
      */
     amount: number | null;
     /**
@@ -835,7 +839,6 @@ export interface PublicWorkerSsn {
    * The nine-digit Social Security number, or null when the worker has no SSN on file.
    * @minLength 9
    * @maxLength 9
-   * @pattern ^\d+$
    */
   ssn: string | null;
 }
@@ -947,6 +950,8 @@ export interface PublicCurrencyWorkerCustomField {
   display: string | null;
   /**
    * The amount in integer base units of currencyCode (e.g. cents); null when unset or when the field is redacted for this API key.
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
    */
   amount: number | null;
   /**
@@ -1505,24 +1510,28 @@ export interface WorkerRevealSsnParams {
 export type WorkerRevealSsnResponse = Array<PublicWorkerSsn>;
 
 export interface WorkerListParams {
-  limit: string | null;
+  limit?: string;
   /**
    * The id of the worker.
    * @pattern ^wrk_
    */
-  afterId?: string | null;
+  afterId?: string;
   /**
    * The id of the worker.
    * @pattern ^wrk_
    */
-  beforeId?: string | null;
-  statuses?: Array<'draft' | 'invited' | 'onboarding' | 'active' | 'offboarding' | 'inactive'> | null;
-  types?: Array<'employee' | 'contractor'> | null;
-  workEmail?: string | null;
+  beforeId?: string;
+  statuses?: Array<'draft' | 'invited' | 'onboarding' | 'active' | 'offboarding' | 'inactive'>;
+  types?: Array<'employee' | 'contractor'>;
+  workEmail?: string;
 }
 
 export interface WorkerListResponse {
   hasMore: boolean;
+  /**
+   * @minimum -9007199254740991
+   * @maximum 9007199254740991
+   */
   count: number;
   data: Array<WorkerListResponse.Data>;
 }

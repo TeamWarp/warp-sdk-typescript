@@ -12,7 +12,6 @@ describe.concurrent('resource paySplits', () => {
     'list: only required params',
     async () => {
       const paySplit = await client.paySplits.list({
-        limit: 'limit',
         statuses: ['active'],
       });
     },
