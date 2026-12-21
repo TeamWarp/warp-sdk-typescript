@@ -802,28 +802,28 @@ export interface CustomFieldUpsertValueParams {
    */
   fieldId: string;
   value:
-    | CustomFieldUpsertValueParams.UnionMember0
-    | CustomFieldUpsertValueParams.UnionMember1
-    | CustomFieldUpsertValueParams.UnionMember2
-    | CustomFieldUpsertValueParams.UnionMember3
-    | CustomFieldUpsertValueParams.UnionMember4
-    | CustomFieldUpsertValueParams.UnionMember5
-    | CustomFieldUpsertValueParams.UnionMember6
-    | CustomFieldUpsertValueParams.UnionMember7;
+    | CustomFieldUpsertValueParams.Text
+    | CustomFieldUpsertValueParams.Number
+    | CustomFieldUpsertValueParams.Date
+    | CustomFieldUpsertValueParams.Boolean
+    | CustomFieldUpsertValueParams.Currency
+    | CustomFieldUpsertValueParams.Percentage
+    | CustomFieldUpsertValueParams.Select
+    | CustomFieldUpsertValueParams.MultiSelect;
 }
 
 export namespace CustomFieldUpsertValueParams {
-  export interface UnionMember0 {
+  export interface Text {
     type: 'text';
     value: string;
   }
 
-  export interface UnionMember1 {
+  export interface Number {
     type: 'number';
     value: number | 'Infinity' | '-Infinity' | 'NaN';
   }
 
-  export interface UnionMember2 {
+  export interface Date {
     type: 'date';
     /**
      * @pattern ^\d{4}-\d{2}-\d{2}$
@@ -831,12 +831,12 @@ export namespace CustomFieldUpsertValueParams {
     value: string;
   }
 
-  export interface UnionMember3 {
+  export interface Boolean {
     type: 'boolean';
     value: boolean;
   }
 
-  export interface UnionMember4 {
+  export interface Currency {
     type: 'currency';
     /**
      * Integer base units of currencyCode (e.g. cents).
@@ -908,12 +908,12 @@ export namespace CustomFieldUpsertValueParams {
       | 'PEN';
   }
 
-  export interface UnionMember5 {
+  export interface Percentage {
     type: 'percentage';
     value: number | 'Infinity' | '-Infinity' | 'NaN';
   }
 
-  export interface UnionMember6 {
+  export interface Select {
     type: 'select';
     /**
      * The tag of a company custom worker field option.
@@ -922,7 +922,7 @@ export namespace CustomFieldUpsertValueParams {
     optionId: string;
   }
 
-  export interface UnionMember7 {
+  export interface MultiSelect {
     type: 'multi_select';
     optionIds: Array<string>;
   }
